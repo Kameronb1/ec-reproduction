@@ -1,11 +1,11 @@
-"""Figure 3C: how many genes of each gene group rank near the top of the serotonin-producing cells' gene lists in two
-published SC-islet studies.
+"""Figure 3D: how many genes of each gene group rank near the top of the gene lists of serotonin-producing cells in
+two published SC-islet studies, and near the top of the SC-beta list of the same study.
 
   Liu 2025, Supplementary Table 5: 36 gene programs (rows) x 5,000 genes, z scores. Program h3 is the one the authors
-      assign to SLC18A1+ TPH1+ cells. Rule: z > 2.
+      assign to SLC18A1+ TPH1+ cells; program i5 is the one they name SC-beta. Rule: z > 2.
   Fiancette 2026, Table S3: marker genes per cluster for the H1 and H3 lines, no scores. Cluster 1 is the SLC18A1+
-      cluster. Rule: among the first 500 listed (the authors used the first 500 of these lists for their GO analysis).
-Each row also gives the best other program or cluster of the same study under the same rule, as a control.
+      cluster; cluster 0 is the cluster labeled Beta. Rule: among the first 500 listed (the authors used the first 500
+      of these lists for their GO analysis).
 
 Usage: preprint_lists.py groups=<gene groups .tsv.gz> liu=<csv> fiancette=<xlsx> out=<tsv>
 """
@@ -33,6 +33,8 @@ FIG7A_H3 = {"BRINP3", "COL5A2", "AC007614.1", "HDAC9", "CBLN1", "ARPP21", "MME",
             "ADAMTSL3", "LMX1A", "KCNK13", "PIP5K1B", "ZMAT4"}
 assert {genes[i] for i in sorted(range(5000), key=lambda i: -Z["h3"][i])[:15]} == FIG7A_H3
 zpass = {p: {g for g, z in zip(genes, v) if z > 2} for p, v in Z.items()}
+# program i5 is the SC-beta program: INS is among its top genes
+assert Z["i5"][genes.index("INS")] > 2
 
 
 # Fiancette 2026: the workbook read with the standard library (sheet XML); cluster lists start on row 4
@@ -68,33 +70,33 @@ for line, sheet in FSHEETS:
     rows = wb[sheet]
     labels, clusters = rows[1], rows[2]
     assert labels[1].startswith("EC") and clusters[1] == "Cluster_1", (sheet, labels[:2], clusters[:2])
+    assert labels[clusters.index("Cluster_0")] == "Beta", (sheet, labels[clusters.index("Cluster_0")])
     for j, cl in enumerate(clusters):
         col = [r[j] for r in rows[3:] if j < len(r) and r[j]]
         if len(col) > 3:  # skips "cluster too small for marker"
             lists[(line, cl)] = (labels[j], col)
 
 COLS = ["preprint", "cell_line", "gene_list", "rule", "gene_set", "genes_in_set", "genes_in_source_list",
-        "genes_meeting_rule", "genes_meeting_rule_names", "best_other_list", "genes_meeting_rule_there", "note"]
+        "genes_meeting_rule", "genes_meeting_rule_names", "sc_beta_list", "sc_beta_genes_meeting_rule",
+        "sc_beta_genes_meeting_rule_names", "note"]
 rows = []
 for k in GROUP:
     gs = set(GS[k])
-    other = max((p for p in Z if p != "h3"), key=lambda p: (len(zpass[p] & gs), p))
     hit = sorted(zpass["h3"] & gs)
+    beta = sorted(zpass["i5"] & gs)
     rows.append(["Liu 2025 (preprint)", "H1 and HUES8 knockout village", "gene program h3 (SLC18A1+ TPH1+ cells)",
                  "z score > 2 (of 5,000 genes scored)", k, len(gs), len(gs & set(genes)), len(hit), ", ".join(hit),
-                 "program " + other, len(zpass[other] & gs), NOTE[k]])
+                 "gene program i5 (SC-beta)", len(beta), ", ".join(beta), NOTE[k]])
 for line, _ in FSHEETS:
     for k in GROUP:
         gs = set(GS[k])
         lab, col = lists[(line, "Cluster_1")]
         first = set(col[:500])
-        others = [(l, c) for (l, c) in lists if l == line and c != "Cluster_1"]
-        best = max(others, key=lambda lc: (len(set(lists[lc][1][:500]) & gs), lc[1]))
         hit = sorted(first & gs)
+        beta = sorted(set(lists[(line, "Cluster_0")][1][:500]) & gs)
         rows.append(["Fiancette 2026 (preprint)", line, "cluster 1 marker genes (SLC18A1+ cluster)",
                      "among the first 500 listed markers (lists carry no scores)", k, len(gs), len(set(col) & gs),
-                     len(hit), ", ".join(hit), best[1].replace("_", " ").lower() + " (" + lists[best][0] + ")",
-                     len(set(lists[best][1][:500]) & gs), NOTE[k]])
+                     len(hit), ", ".join(hit), "cluster 0 marker genes (Beta cluster)", len(beta), ", ".join(beta), NOTE[k]])
 
 with open(A["out"], "w", encoding="utf-8", newline="\n") as fh:
     fh.write("\t".join(COLS) + "\n")

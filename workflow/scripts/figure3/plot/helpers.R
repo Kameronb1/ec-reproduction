@@ -134,7 +134,7 @@ DESC_H <- with_measure(max(vapply(GDESC, function(s) convertHeight(grobHeight(de
 DESC_H <- ceiling(DPI * (DESC_H - 2 / 72.27)) / DPI + 2 / 72.27      # whole-pixel shift of everything below the header band
 NR <- length(POP_COL)
 A_ROW <- .205; A_W <- 7.3; A_PLOT_H <- .52 + (NR + .36) * A_ROW + DESC_H - 2 / 72.27; A_H <- A_PLOT_H + .30
-D_W <- 7.3; D_PLOT_H <- 1.12; D_KEY_H <- .42; D_H <- D_PLOT_H + D_KEY_H
+D_W <- 7.3; D_PLOT_H <- 1.22; D_KEY_H <- .42; D_H <- D_PLOT_H + D_KEY_H
 # panels stacked full width from 0.08 in, 0.20 in from the left edge; letters at 0.02 in from the left edge
 TOP <- .08; LW <- .20
 PAGE_Y <- c(A = TOP, B = TOP + A_H + .12)

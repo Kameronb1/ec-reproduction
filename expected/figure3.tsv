@@ -2,5 +2,5 @@ output	expected	mode	key_columns	rel_tolerance	reason	set_columns
 group_medians.tsv	group_medians.tsv	exact			Table drawn in 3A: per sample and gene group, the median level over the genes of the group (and the median gap to the primary intestinal EC reference)	
 g1_pooled_levels.tsv	g1_pooled_levels.tsv	exact			Table drawn in 3B: the 28 G1 genes x 10 study columns	
 g1_column_counts.tsv	g1_column_counts.tsv	exact			Samples and cells behind each 3B column	
-preprint_gene_lists.tsv	preprint_gene_lists.tsv	exact			Table drawn in 3D: group genes meeting the rule of each list, and the best other program or cluster	
+preprint_gene_lists.tsv	preprint_gene_lists.tsv	exact			Table drawn in 3D: group genes meeting the rule of each SC-SIC list and of the SC-beta list of the same study	
 brain_group_medians.tsv	brain_group_medians.tsv	exact			Table drawn in 3A (brain rows): per donor and gene group, the median level over the genes of the group	
