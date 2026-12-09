@@ -1,4 +1,4 @@
-# Figure S9A and S9B: the value tables behind the supplement of the regulon screen (Figure 5B).
+# Figure S7B: the value tables behind the supplement of the regulon screen (Figure 5B); the intestinal study means are not drawn.
 #
 # What it computes, from the selection and per-regulon values (regulon_selection.py) and the target-placement tests
 # (regulon_target_placement.py):

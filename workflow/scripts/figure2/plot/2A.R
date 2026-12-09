@@ -3,7 +3,7 @@
 # study's EC signature (open dots, joined by a line) and their median (filled dot), the dots of a row spread vertically
 # so every one shows; the grey band spans the agreement among intestinal EC studies. Key below the panel.
 
-C_HIO <- "McCauley 2023 both organoids"                 # HIO graft EC: the two organoids pooled
+C_HIO <- "McCauley 2023 all three organoids"            # HIO graft EC: the three organoids pooled
 dots <- read_table("signature_dots.tsv"); hio <- read_table("signature_hio_dots.tsv")
 hio <- hio[hio$study == C_HIO, ]; hio$population <- "HIO_EC"
 cd <- rbind(dots, hio)[, c("population", "study", "spearman_median")]

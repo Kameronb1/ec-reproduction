@@ -1,11 +1,11 @@
 output	expected	mode	key_columns	rel_tolerance	reason	set_columns
-signature_dots.tsv	signature_dots.tsv	exact			Table drawn in 2A: the filled dots (each population and study's median agreement with the intestinal studies; SC-alpha rows are in the table, not drawn)	
-signature_pairwise.tsv	signature_pairwise.tsv	exact			Table drawn in 2A: each population and study's agreement with each intestinal study (the open dots)	
+signature_dots.tsv	signature_dots.tsv	exact			Table drawn in 2A: the filled dots (the median agreement of each population and study with the intestinal studies; SC-alpha rows are in the table, not drawn)	
+signature_pairwise.tsv	signature_pairwise.tsv	exact			Table drawn in 2A: the agreement of each population and study with each intestinal study (the open dots)	
 signature_hio_dots.tsv	signature_hio_dots.tsv	exact			Table drawn in 2A: the HIO graft EC filled dot (both organoids pooled; the per-organoid rows are not drawn)	
 signature_hio_pairwise.tsv	signature_hio_pairwise.tsv	exact			Table drawn in 2A: the HIO graft EC agreement with each intestinal study	
 brain_similarity.tsv	brain_similarity.tsv	exact			Table drawn in 2B: r of each sample with the three references (3 decimals)	
 brain_similarity_unrounded.tsv	brain_similarity_unrounded.tsv	exact			Table behind 2B: the same correlations unrounded	
-donor_fit.tsv.gz	donor_fit.tsv.gz	exact			Table drawn in 2C (also read by 2D, 2E and Figure S5); compared after decompression	
+donor_fit.tsv.gz	donor_fit.tsv.gz	exact			Table drawn in 2C (also read by 2D, 2E, Figure 3C and the methods checks); compared after decompression	
 gene_groups.tsv.gz	gene_groups.tsv.gz	exact			Table drawn in 2D (also read by 2E); compared after decompression	
 mixed_genes.tsv	mixed_genes.tsv	exact			Table drawn in 2D (the mixed genes)	
 pathways_called.tsv	pathways_called.tsv	exact			Table drawn in 2E (called pathway terms). The genes field is compared as a set: clusterProfiler orders the genes inside a term differently between runs of the same code. Terms, row order and all numbers must match exactly	genes

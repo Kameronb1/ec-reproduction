@@ -1,35 +1,35 @@
 "kind"	"column"	"set"	"tf"	"value"	"studies"
-"level"	"McCauley 2023 HIO graft EC"	"EC / SC-SIC association"	"LMX1A"	9.57826435204282	1
-"level"	"McCauley 2023 HIO graft EC"	"EC / SC-SIC association"	"FEV"	9.22147060239122	1
-"level"	"McCauley 2023 HIO graft EC"	"EC / SC-SIC association"	"LMX1B"	3.60957378044367	1
+"level"	"McCauley 2023 HIO graft EC"	"EC / SC-SIC association"	"LMX1A"	9.54178902025194	1
+"level"	"McCauley 2023 HIO graft EC"	"EC / SC-SIC association"	"FEV"	9.18932704014291	1
+"level"	"McCauley 2023 HIO graft EC"	"EC / SC-SIC association"	"LMX1B"	3.4297722612355	1
 "level"	"McCauley 2023 HIO graft EC"	"EC / SC-SIC association"	"NEUROD4"	0	1
-"level"	"McCauley 2023 HIO graft EC"	"EC / SC-SIC association"	"MNX1"	7.94511068620705	1
-"level"	"McCauley 2023 HIO graft EC"	"Endocrine association"	"NEUROG3"	1.79447563108465	1
-"level"	"McCauley 2023 HIO graft EC"	"Endocrine association"	"INSM1"	7.21160856473952	1
-"level"	"McCauley 2023 HIO graft EC"	"Endocrine association"	"NEUROD1"	9.64951882170949	1
-"level"	"McCauley 2023 HIO graft EC"	"Endocrine association"	"NKX2-2"	6.5358252583704	1
-"level"	"McCauley 2023 HIO graft EC"	"Endocrine association"	"PAX4"	6.40261958628716	1
-"level"	"McCauley 2023 HIO graft EC"	"Endocrine association"	"RFX6"	9.04963598755617	1
-"level"	"McCauley 2023 HIO graft EC"	"Endocrine association"	"ZNF800"	5.33372673436696	1
-"level"	"McCauley 2023 HIO graft EC"	"Endocrine association"	"PAX6"	4.16324783609829	1
-"level"	"McCauley 2023 HIO graft EC"	"Endocrine association"	"ARX"	0.437706314203151	1
-"level"	"McCauley 2023 HIO graft EC"	"Endocrine association"	"ISL1"	1.68359435419272	1
-"level"	"McCauley 2023 HIO graft EC"	"Endocrine association"	"HES6"	4.42640589376782	1
-"level"	"McCauley 2023 HIO graft EC"	"Endocrine association"	"SOX4"	7.05872333314515	1
-"level"	"McCauley 2023 HIO graft EC"	"Endocrine association"	"ASCL1"	3.50422905107749	1
-"level"	"McCauley 2023 HIO graft EC"	"Islet association"	"PDX1"	3.77387636137259	1
-"level"	"McCauley 2023 HIO graft EC"	"Islet association"	"NKX6-1"	1.44523953771036	1
-"level"	"McCauley 2023 HIO graft EC"	"Islet association"	"MAFA"	0.843830863875027	1
-"level"	"McCauley 2023 HIO graft EC"	"Islet association"	"MAFB"	4.69072319414664	1
-"level"	"McCauley 2023 HIO graft EC"	"Islet association"	"RFX3"	8.8978074280176	1
-"level"	"McCauley 2023 HIO graft EC"	"Islet association"	"GLIS3"	10.2718982328915	1
-"level"	"McCauley 2023 HIO graft EC"	"Islet association"	"MYT1L"	0.886055734709673	1
-"level"	"McCauley 2023 HIO graft EC"	"Islet association"	"DACH2"	3.81894576840438	1
-"level"	"McCauley 2023 HIO graft EC"	"Islet association"	"PLAGL1"	4.75067577721234	1
-"level"	"McCauley 2023 HIO graft EC"	"Intestinal association"	"GATA6"	5.84425375210421	1
-"level"	"McCauley 2023 HIO graft EC"	"Intestinal association"	"CDX1"	6.59746657714687	1
-"level"	"McCauley 2023 HIO graft EC"	"Intestinal association"	"CDX2"	5.76413263753575	1
-"level"	"McCauley 2023 HIO graft EC"	"Intestinal association"	"GATA4"	5.64913052520281	1
-"level"	"McCauley 2023 HIO graft EC"	"Intestinal association"	"SATB2"	4.31627944605677	1
-"level"	"McCauley 2023 HIO graft EC"	"Intestinal association"	"HOXB13"	1.32563632498201	1
-"level"	"McCauley 2023 HIO graft EC"	"Intestinal association"	"PITX2"	4.9577122030004	1
+"level"	"McCauley 2023 HIO graft EC"	"EC / SC-SIC association"	"MNX1"	7.91911559489796	1
+"level"	"McCauley 2023 HIO graft EC"	"Endocrine association"	"NEUROG3"	1.62014884942849	1
+"level"	"McCauley 2023 HIO graft EC"	"Endocrine association"	"INSM1"	7.37888985312337	1
+"level"	"McCauley 2023 HIO graft EC"	"Endocrine association"	"NEUROD1"	9.6269259544773	1
+"level"	"McCauley 2023 HIO graft EC"	"Endocrine association"	"NKX2-2"	6.45731567299619	1
+"level"	"McCauley 2023 HIO graft EC"	"Endocrine association"	"PAX4"	6.52550385305258	1
+"level"	"McCauley 2023 HIO graft EC"	"Endocrine association"	"RFX6"	8.94747845023489	1
+"level"	"McCauley 2023 HIO graft EC"	"Endocrine association"	"ZNF800"	5.43228273089719	1
+"level"	"McCauley 2023 HIO graft EC"	"Endocrine association"	"PAX6"	4.15882960392701	1
+"level"	"McCauley 2023 HIO graft EC"	"Endocrine association"	"ARX"	0.303673080317594	1
+"level"	"McCauley 2023 HIO graft EC"	"Endocrine association"	"ISL1"	1.81885037121143	1
+"level"	"McCauley 2023 HIO graft EC"	"Endocrine association"	"HES6"	4.67641724686962	1
+"level"	"McCauley 2023 HIO graft EC"	"Endocrine association"	"SOX4"	7.05476472647499	1
+"level"	"McCauley 2023 HIO graft EC"	"Endocrine association"	"ASCL1"	3.76800904374285	1
+"level"	"McCauley 2023 HIO graft EC"	"Islet association"	"PDX1"	3.43183349360429	1
+"level"	"McCauley 2023 HIO graft EC"	"Islet association"	"NKX6-1"	1.03611209395885	1
+"level"	"McCauley 2023 HIO graft EC"	"Islet association"	"MAFA"	1.03639208756963	1
+"level"	"McCauley 2023 HIO graft EC"	"Islet association"	"MAFB"	4.58848263632768	1
+"level"	"McCauley 2023 HIO graft EC"	"Islet association"	"RFX3"	8.95586915932601	1
+"level"	"McCauley 2023 HIO graft EC"	"Islet association"	"GLIS3"	10.2856668985004	1
+"level"	"McCauley 2023 HIO graft EC"	"Islet association"	"MYT1L"	0.800311954593861	1
+"level"	"McCauley 2023 HIO graft EC"	"Islet association"	"DACH2"	4.8497247239224	1
+"level"	"McCauley 2023 HIO graft EC"	"Islet association"	"PLAGL1"	4.75742231372668	1
+"level"	"McCauley 2023 HIO graft EC"	"Intestinal association"	"GATA6"	5.69452449108443	1
+"level"	"McCauley 2023 HIO graft EC"	"Intestinal association"	"CDX1"	6.52648347326667	1
+"level"	"McCauley 2023 HIO graft EC"	"Intestinal association"	"CDX2"	5.68134247822972	1
+"level"	"McCauley 2023 HIO graft EC"	"Intestinal association"	"GATA4"	5.32473364227536	1
+"level"	"McCauley 2023 HIO graft EC"	"Intestinal association"	"SATB2"	5.34794117212872	1
+"level"	"McCauley 2023 HIO graft EC"	"Intestinal association"	"HOXB13"	1.7571093238911	1
+"level"	"McCauley 2023 HIO graft EC"	"Intestinal association"	"PITX2"	4.8709038808124	1

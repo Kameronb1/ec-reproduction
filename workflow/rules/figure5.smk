@@ -1,6 +1,6 @@
-# Figure 5 (panels A-C): the tables behind each panel, and the regulon and CDX2 knockout tables that Supplementary
-# Figure S9 draws. Every rule takes the input check as its first input so nothing runs on unverified data.
-# The gene groups G1-G3 are Figure 2's result.
+# Figure 5 (panels A-E): the tables behind each panel, and the regulon and CDX2 knockout tables that Supplementary
+# Figure S7 draws. Every rule takes the input check as its first input so nothing runs on unverified data.
+# The gene groups G1-G3 are the result of Figure 2.
 
 F5_OK = str(RESULTS / "figure5_inputs_verified.txt")
 PB = "shared/ec_identity_pseudobulk/"
@@ -32,7 +32,7 @@ rule figure5_regulator_rna:
 
 
 rule figure5_regulon_selection:
-    """Figure 5B: candidate regulators whose regulons are reproducible in SC-islets and intestine."""
+    """Figures 5B, 5C and S7A: candidate regulators whose regulons are reproducible in SC-islets and intestine."""
     input:
         ok=F5_OK,
         script=script("figure5", "regulon_selection.py"),
@@ -55,7 +55,7 @@ rule figure5_regulon_selection:
 
 
 rule figure5_regulon_target_placement:
-    """Figure S9B: where the pooled targets of the selected candidate regulators fall among G2, G3 and beta-side genes."""
+    """Figure S7B: where the pooled targets of the selected candidate regulators fall among G2, G3 and beta-side genes."""
     input:
         ok=F5_OK,
         script=script("figure5", "regulon_target_placement.py"),
@@ -80,7 +80,7 @@ rule figure5_regulon_target_placement:
 
 
 rule figure5_regulon_mccauley_check:
-    """Figure S9A, HIO graft EC column: the selected regulons scored in McCauley 2023 HIO graft EC on the published labels."""
+    """Figure S7A, HIO graft EC column: the selected regulons scored in McCauley 2023 HIO graft EC on the published labels."""
     input:
         ok=F5_OK,
         script=script("figure5", "regulon_mccauley_check.py"),
@@ -96,8 +96,30 @@ rule figure5_regulon_mccauley_check:
         'training="{input.training}" cells="{input.cells}" auc="{input.auc}" out="{output.out}"'
 
 
+rule figure5_regulator_medians:
+    """Figures 5B, 5C and S7A: every target set and the median of each regulator in SC-islets, intestine, adult islets (other
+    endocrine minus beta) and HIO graft EC; the same-direction counts and Spearman correlations of 5B and 5C; the HIO graft
+    EC counts of S7A."""
+    input:
+        ok=F5_OK,
+        script=script("figure5", "regulator_medians.R"),
+        factors=result("figure5", "regulons/factors.tsv"),
+        values=result("figure5", "regulons/program_values.tsv"),
+        hio=result("figure5", "regulons/mccauley2023_values.tsv"),
+    output:
+        sets=result("figure5", "regulons/regulator_target_sets.tsv"),
+        medians=result("figure5", "regulons/regulator_medians.tsv"),
+        summary=result("figure5", "regulons/regulator_summary.tsv"),
+        hio_counts=result("figure5", "regulons/regulator_hio_counts.tsv"),
+        hio_total=result("figure5", "regulons/regulator_hio_total.tsv"),
+    shell:
+        '"{RSCRIPT}" "{input.script}" factors="{input.factors}" values="{input.values}" hio="{input.hio}" '
+        'sets="{output.sets}" medians="{output.medians}" summary="{output.summary}" '
+        'hio_counts="{output.hio_counts}" hio_total="{output.hio_total}"'
+
+
 rule figure5_regulon_supplement_values:
-    """Figure S9A (intestinal columns) and S9B: intestinal study means per regulon, and G2/G3 among pooled targets."""
+    """Figure S7B: G2/G3 among pooled targets; also the intestinal study means per regulon."""
     input:
         ok=F5_OK,
         script=script("figure5", "regulon_supplement_values.R"),
@@ -114,7 +136,7 @@ rule figure5_regulon_supplement_values:
 
 
 rule figure5_cdx2ko_group_test:
-    """Figure 5C: knockout minus wild type on the gene groups in SC-SIC, SC-beta and SC-alpha against 500
+    """Figures 5D and 5E: knockout minus wild type on the gene groups in SC-SIC, SC-beta and SC-alpha against 500
     expression-matched random gene sets (about 40 s)."""
     input:
         ok=F5_OK,
@@ -131,7 +153,7 @@ rule figure5_cdx2ko_group_test:
 
 
 rule figure5_cdx2ko_composition:
-    """Figure S9C: transferred cell-type shares per genotype beside the shares published in Figure 5D of Zhu 2023."""
+    """Figure S7C: transferred cell-type shares per genotype beside the shares published in Figure 5D of Zhu 2023."""
     input:
         ok=F5_OK,
         script=script("figure5", "cdx2ko_composition.py"),
@@ -146,8 +168,8 @@ rule figure5_cdx2ko_composition:
 
 
 rule figure5_cdx2ko_regulon_targets:
-    """Figure S9D: knockout minus wild type on the targets of every reproducible regulon of Figure 5B in SC-SIC, each
-    against its own 500 random gene sets; also the CDX2(+) regulons' own target sets (about 2 min)."""
+    """Figure S7D: knockout minus wild type on the targets of every reproducible regulon of Figure 5B in SC-SIC, each
+    against its own 500 random gene sets; also the target sets of the CDX2(+) regulons themselves (about 2 min)."""
     input:
         ok=F5_OK,
         script=script("figure5", "cdx2ko_regulon_targets.py"),

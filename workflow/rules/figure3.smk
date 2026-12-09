@@ -1,5 +1,5 @@
-# Figure 3: tables behind panels A-C. Scripts are in workflow/scripts/figure3/.
-# The gene groups are Figure 2's result.
+# Figure 3: tables behind panels 3A, 3B and 3D. Scripts are in workflow/scripts/figure3/.
+# The gene groups are the result of Figure 2. Panel 3C draws tables of Figures S2 and 2 (G3 levels and the donor fit).
 
 F3_OK = str(RESULTS / "figure3_inputs_verified.txt")
 F3_S = script("figure3", "").rstrip("/\\")
@@ -30,6 +30,19 @@ rule figure3_levels:
         'hio_sums="{input.hio_sums}" hio_groups="{input.hio_groups}" sc_sums="{input.sc_sums}" sc_groups="{input.sc_groups}" '
         'islet_sums="{input.islet_sums}" islet_groups="{input.islet_groups}" gut_roster="{input.gut_roster}" '
         'islet_roster="{input.islet_roster}" medians="{output.medians}" g1_levels="{output.g1_levels}" g1_counts="{output.g1_counts}"'
+
+
+rule figure3_brain_levels:
+    input:
+        ok=F3_OK,
+        groups=F3_GROUPS,
+        sums=data("figure3/siletti2023_brain_sums.tsv.gz"),
+        units=data("figure3/siletti2023_brain_groups.tsv"),
+    output:
+        medians=result("figure3", "brain_group_medians.tsv"),
+    shell:
+        '"{RSCRIPT}" "{F3_S}/brain_levels.R" groups="{input.groups}" sums="{input.sums}" units="{input.units}" '
+        'medians="{output.medians}"'
 
 
 rule figure3_preprint_lists:

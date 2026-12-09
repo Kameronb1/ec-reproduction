@@ -3,5 +3,4 @@ display_embedding_cells.tsv.gz	display_embedding_cells.tsv.gz	exact			Cells draw
 sc_sic_share.tsv	sc_sic_share.tsv	exact			SC-SIC share printed over each 1C UMAP
 serotonin_codetection.tsv	serotonin_codetection.tsv	exact			Table drawn in 1D
 serotonin_gene_count.tsv	serotonin_gene_count.tsv	exact			Table drawn in 1D (its last column)
-hormones_by_group.tsv	hormones_by_group.tsv	exact			Table drawn in Supplementary Figure S1A
 sc_islet_above_cutoff.tsv	sc_islet_above_cutoff.tsv	exact			Shares above the cutoff printed at the right of 1E

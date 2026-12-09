@@ -1,4 +1,4 @@
-"""Figure S9B: where the predicted targets of the selected candidate regulators (Figure 5B) fall.
+"""Figure S7B: where the predicted targets of the selected candidate regulators (Figure 5B) fall.
 
 What it computes. For each selected factor, its pooled targets = the union of the targets of its reproducible regulons
 (one regulon per network).

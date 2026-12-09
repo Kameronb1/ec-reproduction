@@ -42,28 +42,30 @@ def script(figure, name):
 
 
 FIGURES = config["figures"]
-# Figures whose plots also read another figure's tables: 1E draws the classifier scores and cutoff fitted
-# for Figure S2; S1A, S7, S8B-C and S9 draw tables made by the rules of Figures 1, 4 and 5; S4 uses the
-# color range of 3B. Those figures' rules are loaded too, but not targeted.
+# Figures whose plots also read the tables of another figure: 1E draws the classifier scores and cutoff fitted for
+# Figure S1; 3B and 3C share one color scale over the G1 levels of Figure 3, the G3 levels of Figure S2 and the
+# Figure 2C fit, and S2 uses the same scale; S5, S6 and S7 draw tables made by the rules of Figures 4 and 5. Those
+# rules of those figures are loaded too, but not targeted.
 PLOT_NEEDS = {
-    "figure1": ["figure_s2_s3"],
-    "figure_s1": ["figure1"],
-    "figure_s4": ["figure3"],
-    "figure_s7": ["figure4"],
-    "figure_s8": ["figure4"],
-    "figure_s9": ["figure5"],
+    "figure1": ["figure_s1"],
+    "figure3": ["figure_s2", "figure2"],
+    "figure_s2": ["figure3"],
+    "figure_s5": ["figure4"],
+    "figure_s6": ["figure4"],
+    "figure_s7": ["figure5"],
 }
-# Figures whose analysis reads another figure's results: the classifier constants and scores of Figure S2
-# (1E, 4B) and the gene groups of Figure 2D (Figures 3, 5, S4 and S6); S8A reads the sample rows of
-# Figure 4. Those rules are loaded too (with what they need), but not targeted.
+# Figures whose analysis reads the results of another figure: the classifier constants and scores of Figure S1 (1E and
+# the four-marker calls of Figure 4), the gene groups of Figure 2D (Figures 3, 5, S2 and S4), the brain rows and
+# sample medians of Figure 3A (S4B) and the sample rows of Figure 4 (S6A). Those rules are loaded too (with what they
+# need), but not targeted.
 RULE_NEEDS = {
-    "figure1": ["figure_s2_s3"],
+    "figure1": ["figure_s1"],
     "figure3": ["figure2"],
-    "figure4": ["figure_s2_s3"],
+    "figure4": ["figure_s1"],
     "figure5": ["figure2"],
-    "figure_s4": ["figure2"],
-    "figure_s6": ["figure2"],
-    "figure_s8": ["figure4"],
+    "figure_s2": ["figure2"],
+    "figure_s4": ["figure2", "figure3"],
+    "figure_s6": ["figure4"],
 }
 LOADED = list(FIGURES)
 for fig in LOADED:
@@ -125,7 +127,7 @@ rule check_table:
 
 
 def table_checks(fig):
-    """The checks of every table a figure's plots may read: its own and those of PLOT_NEEDS."""
+    """The checks of every table the plots of a figure may read: its own and those of PLOT_NEEDS."""
     figs = [fig] + PLOT_NEEDS.get(fig, [])
     return [(RESULTS / f / "checks" / (row["output"] + ".check.json")).as_posix() for f in figs
             for row in EXPECTED[f]]
@@ -136,7 +138,7 @@ def plot_folder(w):
 
 
 rule draw_panel:
-    """Draw one panel from the figure's checked tables, cut out of the figure page by its box."""
+    """Draw one panel from the checked tables of the figure, cut out of the figure page by its box."""
     input:
         checks=lambda w: table_checks(w.fig),
         plot=lambda w: script(w.fig, IMAGES[w.fig][w.image]["plot"]),

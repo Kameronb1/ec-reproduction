@@ -1,4 +1,4 @@
-"""Figure S9C: cell-type shares in the CDX2 wild-type and knockout SC-islets (Zhu 2023, GSE202493).
+"""Figure S7C: cell-type shares in the CDX2 wild-type and knockout SC-islets (Zhu 2023, GSE202493).
 
 The label table covers every recounted nucleus passing QC; only the 12,615 nuclei that are also in the study's GEO
 deposit are counted here (in_geo_deposit). Each carries a cell-type label transferred from the SC-islet

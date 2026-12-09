@@ -1,4 +1,4 @@
-# Figure 4D (Zhu 2023) and Supplementary Figure S8B (Hickey 2023): the promoter measure of
+# Figure 4C (Zhu 2023) and Supplementary Figure S6B (Hickey 2023): the promoter measure of
 # chromatin_promoters_culture_grafts.R in two more single-nucleus ATAC studies. Within one cell type at one time point (or
 # intestinal region), each gene's promoter accessibility (accessible events in peaks within 2 kb of any TSS of the gene,
 # log2(1 + CPM)) minus the median of every gene with a promoter peak; per gene group (G1-G3), the median gene and the 25th
@@ -6,10 +6,10 @@
 # region: 20 seeded draws per cell type and point, each gene's log2(1 + CPM) averaged over the draws before the median
 # and quartiles are taken.
 #
-#   4D    Zhu 2023 (GSE202498) SC-islets, days 21, 32 and 39 of differentiation (samples MM157, MM166, MM168): SC-SIC,
+#   4C    Zhu 2023 (GSE202498) SC-islets, days 21, 32 and 39 of differentiation (samples MM157, MM166, MM168): SC-SIC,
 #         SC-beta and SC-alpha (the published clusters SCEC, SCbeta, SCalpha). Per-gene promoter counts (peaks within
 #         2 kb of any UCSC hg19 NCBI RefSeq TSS of the gene).
-#   S8B   Hickey 2023 primary adult intestine: EC and the other enteroendocrine cells (D, I, K, L, Mo and S cells,
+#   S6B   Hickey 2023 primary adult intestine: EC and the other enteroendocrine cells (D, I, K, L, Mo and S cells,
 #         pooled), small intestine (duodenum, jejunum, ileum) and colon (ascending to sigmoid), every donor pooled. hg38
 #         peaks; promoters from GENCODE v44 transcript TSS, as in chromatin_promoters_culture_grafts.R.
 #
@@ -54,7 +54,7 @@ relative <- function(lv, key, depth, nuclei, donors = NA_integer_) {
 pt <- function(study, population, day = NA_integer_, region = NA_character_)
   data.table(study = study, population = population, day = as.integer(day), region = region)
 
-# ---- 4D, Zhu 2023: per-gene promoter counts; thinning to the cell type's shallowest day, on total accessible events ----
+# ---- 4C, Zhu 2023: per-gene promoter counts; thinning to the cell type's shallowest day, on total accessible events ----
 zp <- fread(a[["zhu_counts"]]); zg <- fread(a[["zhu_groups"]])
 ZDAY <- c(MM157 = 21L, MM166 = 32L, MM168 = 39L); ZPOP <- c(SCEC = "SC-SIC", SCbeta = "SC-beta", SCalpha = "SC-alpha")
 RZ <- unlist(lapply(names(ZPOP), function(cl) {
@@ -68,7 +68,7 @@ RZ <- unlist(lapply(names(ZPOP), function(cl) {
   })
 }), recursive = FALSE)
 
-# ---- S8B, Hickey 2023: EC and the other enteroendocrine cells, small intestine and colon ------------------------------
+# ---- S6B, Hickey 2023: EC and the other enteroendocrine cells, small intestine and colon ------------------------------
 gl <- readLines(gzfile(a[["gtf"]])); f <- strsplit(gl[grepl("\ttranscript\t", gl, fixed = TRUE)], "\t", fixed = TRUE); rm(gl)
 TX <- data.table(chrom = vapply(f, `[`, "", 1), start = as.integer(vapply(f, `[`, "", 4)), end = as.integer(vapply(f, `[`, "", 5)), strand = vapply(f, `[`, "", 7),
                  gene = sub('.*gene_name "([^"]+)".*', "\\1", vapply(f, `[`, "", 9))); rm(f)

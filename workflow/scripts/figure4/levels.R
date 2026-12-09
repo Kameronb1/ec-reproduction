@@ -1,20 +1,20 @@
-# Figure 4B (right, the four markers' expression change) and 4C (gap to primary intestinal EC on the Figure 2D gene
-# groups), from pseudobulk levels of all cells (no downsampling, "unthinned").
+# Supplementary Figure S6D (right, the four markers' expression change) and Figure 4B (gap to primary intestinal EC on
+# the Figure 2D gene groups), from pseudobulk levels of all cells (no downsampling, "unthinned").
 #
 # Profiles: one per sample x population (SC-SIC, SC-beta, SC-alpha) with >= 20 cells, raw UMI sums from published
 # labels; Augsornworawat 2023 from its own recount (nuclei). Level = log2(1 + CPM) over the gene universe G (genes tested
-# in the donor-level Figure 2C model that are present in every tree and in the intestinal reference); the B bars use G
+# in the donor-level Figure 2C model that are present in every tree and in the intestinal reference); the S6D bars use G
 # plus CFAP92. Graft rows (A-HUES8 ... P-TXP) use SoupX-corrected sums for both ends; the three in vitro culture rows use
 # uncorrected sums. B-0-M3's later end (Balboa 2022 3-month grafts) is one pooled profile per population: its three
 # graft samples' sums added (>= 20 cells pooled), SRR13805905 uncorrected (SoupX could not estimate its contamination).
 # Row ends and samples come from the row table of ec_calls.R (a pooled end is its samples joined with "+").
-#   B bars  (later mean - earlier mean), averaged over the four classifier markers (TPH1, SLC18A1, FEV, LMX1A)
-#   C       per profile, median over a gene group of (level - primary intestinal EC reference); reference = mean of three
+#   S6D bars (later mean - earlier mean), averaged over the four classifier markers (TPH1, SLC18A1, FEV, LMX1A)
+#   4B      per profile, median over a gene group of (level - primary intestinal EC reference); reference = mean of three
 #           intestinal studies, (mean(Elmentaite 2021, Elmentaite 2020) + Hickey 2023 + Egozi 2021) / 3, pooled EC cells
 #           with published labels; row end = mean over its samples. Drawn: the Figure 2D groups (28/34/84 genes) with
 #           the seven Elmentaite 2020 Crohn's donor units left out of the reference (from/to). For comparison the table
 #           also carries the same values on uncorrected counts (*_unthinned_uncorrected).
-#   C bars  (E_end_spread) the spread of the group's genes at the later end: each gene's (level - reference) averaged
+#   4B bars (E_end_spread) the spread of the group's genes at the later end: each gene's (level - reference) averaged
 #           over the later samples, then the 25th, 50th and 75th percentiles over the group's genes (R quantile type 7).
 #           The pale bar spans q25 to q75; the arrow end (mean over samples of per-sample medians) need not equal q50.
 #
@@ -118,14 +118,14 @@ cl <- function(s, p) paste(s, p, sep = "|")
 chg <- function(T, id, p, genes) { r <- intersect(cl(REF[[id]], p), colnames(T)); t <- intersect(cl(TEST[[id]], p), colnames(T))
   if (!length(r) || !length(t)) return(rep(NA_real_, length(genes))); rowMeans(T[genes, t, drop = FALSE]) - rowMeans(T[genes, r, drop = FALSE]) }
 
-# ---- B bars: the four markers' expression change ----
+# ---- S6D bars: the four markers' expression change ----
 MK <- c("TPH1", "SLC18A1", "FEV", "LMX1A")
 CB <- do.call(rbind, lapply(c(GRAFT, CULT), function(id) do.call(rbind, lapply(c("SC_SIC", "SC_BETA"), function(p) {
   data.frame(id = id, population = p, counts = if (soupx(id)) "soupx" else "uncorrected",
     four_marker = mean(chg(tab_for(L, id, "G2"), id, p, MK)), four_marker_unthinned_uncorrected = mean(chg(tab_unc(L, id, "G2"), id, p, MK))) }))))
 wtsv(CB, A[["bars"]])
 
-# ---- C: gaps to the primary intestinal EC reference ----
+# ---- 4B: gaps to the primary intestinal EC reference ----
 GRPS <- c(G1 = "G1_EC_GENES_SC_SIC_LACK", G2 = "G2_EC_GENES_SC_SIC_HAVE", G3 = "G3_SC_SIC_OWN_PROGRAM")
 GG <- rt(A[["groups"]]); stopifnot(identical(as.vector(table(GG$group)[GRPS]), c(28L, 34L, 84L)))
 prim3 <- function(T) (rowMeans(T[, c("GCA2021", "ELM2020")]) + T[, "HICKEY2023"] + T[, "EGOZI2021"]) / 3
@@ -138,7 +138,7 @@ E <- do.call(rbind, lapply(names(GRPS), function(G) do.call(rbind, lapply(c(GRAF
     from_unthinned_uncorrected = gap_arm(tab_unc(L, id, "G"), id, p, "ref", G, GG), to_unthinned_uncorrected = gap_arm(tab_unc(L, id, "G"), id, p, "test", G, GG))))))))
 wtsv(E, A[["gaps"]])
 
-# ---- C bars: spread of the group's genes at the later end (drawn groups and reference, as from/to) ----
+# ---- 4B bars: spread of the group's genes at the later end (drawn groups and reference, as from/to) ----
 gap_genes <- function(T, id, p, G) { cols <- intersect(cl(TEST[[id]], p), colnames(T)); if (!length(cols)) return(NULL)
   g <- intersect(GG$gene[GG$group == GRPS[[G]]], rownames(T)); PR <- prim3(T)
   do.call(rbind, lapply(cols, function(c) data.frame(group = G, id = id, population = p, sample = sub("\\|.*$", "", c), gene = g, gap = unname(T[g, c] - PR[g])))) }

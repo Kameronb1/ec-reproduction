@@ -1,2 +1,2 @@
-# Supplementary Figure S7: mature endocrine composition of every SC-islet sample. No rule of its own: the panel draws
-# s1_composition.tsv, made by rule figure4_composition in the Figure 4 unit.
+# Supplementary Figure S7 (panels A-D): no rules of its own. Its panels draw the regulon and CDX2 knockout tables of Figure 5
+# (workflow/rules/figure5.smk), which the Snakefile loads for this figure.

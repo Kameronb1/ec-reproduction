@@ -1,15 +1,15 @@
-"""Figure S9D (regulon targets in the CDX2 knockout): do CDX2's predicted regulon targets, and the targets of every
+"""Figure S7D (regulon targets in the CDX2 knockout): do CDX2's predicted regulon targets, and the targets of every
 reproducible regulon of Figure 5B, fall in Zhu 2023's CDX2 knockout (GSE202493: one wild-type library MM844, one knockout
-library MM845)? Readouts, sign and null are those of Figure 5C (cdx2ko_group_test.py); this script uses its own
-random-number stream, so its draws are independent of 5C's.
+library MM845)? Readouts, sign and null are those of Figures 5D and 5E (cdx2ko_group_test.py); this script uses its own
+random-number stream, so its draws are independent of those behind 5D and 5E.
 
 Sets (CDX2(+) regulons from network_regulons; reproducible = program_pass in all_programs):
   pooled: union of the reproducible CDX2(+) regulons' targets; "pooled outside G1-G3": the same without Figure 2 group genes;
   each CDX2(+) regulon alone, with and without G1-G3 genes.
 Populations (transferred all-stage labels, the 12,615 nuclei of the study's GEO deposit): SC_EC (SC-SIC), SC_beta and
 SC_alpha. Readouts, knockout minus wild type: pseudobulk log2 (equal depth by binomial thinning, 20 draws averaged) and
-depth-stratified per-cell detection, as in 5C. Null: 500 random sets drawn gene by gene from the same expression bin (20
-quantile bins of the population's pooled pseudobulk level plus a zero bin), excluding the set's genes and every named 5C set
+depth-stratified per-cell detection, as in 5D and 5E. Null: 500 random sets drawn gene by gene from the same expression bin (20
+quantile bins of the population's pooled pseudobulk level plus a zero bin), excluding the set's genes and every set named in 5D and 5E
 gene (G1, G2, G3, beta and alpha identity). Primary test (fixed before any result): pooled set, SC_EC, pseudobulk, predicted
 lower in the knockout (CDX2(+) activates its targets); one-sided share of random sets at or below. Everything else is
 descriptive. Measurable target: detected (>= 1 UMI) in at least 5% of SC_EC nuclei (both genotypes pooled).
@@ -17,7 +17,7 @@ Targets named by an older symbol (the Hickey 2023 and Egozi 2021 networks; FAM49
 read under their current symbol from target_symbol_updates.tsv (43 of its 299 names occur in these regulons; each row's
 Ensembl ID is checked against the matrix). Four names stay unmatched: HIF1A-AS2, LINC01481, MFSD14C, ZNF816-ZNF321P.
 
-Context (Figure S9D, descriptive): every regulon drawn in Figure 5B (program_values) scored in SC_EC with the pseudobulk
+Context (Figure S7D, descriptive): every regulon drawn in Figure 5B (program_values) scored in SC_EC with the pseudobulk
 readout and its own 500 random sets, from a second random stream, and kept when it has at least 5 measurable targets.
 Regulons share targets, so no test is made across them.
 

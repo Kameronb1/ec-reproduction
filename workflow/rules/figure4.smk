@@ -1,8 +1,9 @@
 # Figure 4: SC-islet grafts and extended culture. A, mature endocrine composition of each graft against its in vitro
-# samples; B, cells classified as EC by the four-marker classifier and the four markers' expression change; C, gap to
-# primary intestinal EC on the gene groups; D, E, promoter and distal chromatin accessibility of the gene groups. The
-# composition table of Supplementary Figure S7 and the chromatin tables of Supplementary Figure S8B-C are made here too.
-# The four-marker constants come from the classifier unit (figure_s2_s3). Rules marked resources heavy_r=1 hold the
+# samples; B, gap to primary intestinal EC on the gene groups; C, D, promoter and distal chromatin accessibility of the
+# gene groups. Also made here: the composition table of Supplementary Figure S5, the four-marker tables of Supplementary
+# Figure S6D (cells at or above the four-marker cutoff and the expression change of the four markers) and the chromatin tables
+# of Supplementary Figure S6B-C.
+# The four-marker constants come from the classifier unit (figure_s1). Rules marked resources heavy_r=1 hold the
 # intestinal reference matrix or a chromatin peak matrix in memory; with --resources heavy_r=1 they run one at a time.
 
 FIG4_OK = str(RESULTS / "figure4_inputs_verified.txt")
@@ -24,7 +25,7 @@ def f4_args(wildcards, input):
 
 
 rule figure4_composition:
-    """Figure 4A and Figure S7: mature endocrine composition of every SC-islet sample (published labels)."""
+    """Figure 4A and Figure S5: mature endocrine composition of every SC-islet sample (published labels)."""
     input:
         ok=FIG4_OK,
         script=script("figure4", "composition.R"),
@@ -47,13 +48,14 @@ rule figure4_composition:
 
 
 rule figure4_ec_calls:
-    """Figure 4A (samples per row end) and 4B (four-marker scores and calls of every SC-SIC and SC-beta cell)."""
+    """The row table (start and end samples of each row, read for Figures 4A, 4B and S6) and Figure S6D (four-marker
+    scores and calls of every SC-SIC and SC-beta cell, and the share at or above the cutoff per row end)."""
     input:
         ok=FIG4_OK,
         script=script("figure4", "ec_calls.R"),
         markers_soupx=data("figure4/graft_marker_counts/soupx.tsv.gz"),
         markers_uncorrected=data("figure4/graft_marker_counts/uncorrected.tsv.gz"),
-        constants=result("figure_s2_s3", "fitted_constants.json"),
+        constants=result("figure_s1", "fitted_constants.json"),
         comparisons=data("figure4/comparisons_whole_cell.tsv"),
         comparisons_nuclei=data("figure4/comparisons_nuclei.tsv"),
     output:
@@ -67,7 +69,7 @@ rule figure4_ec_calls:
 
 
 rule figure4_levels:
-    """Figure 4B (the four markers' expression change) and 4C (gap to primary intestinal EC on the gene groups)."""
+    """Figure S6D (the expression change of the four markers) and 4B (gap to primary intestinal EC on the gene groups)."""
     input:
         ok=FIG4_OK,
         script=script("figure4", "levels.R"),
@@ -95,7 +97,8 @@ rule figure4_levels:
 
 
 rule figure4_chromatin:
-    """Figure 4D (culture weeks 2-4, months 6 and 12, graft median), 4E and S8C (grafts against random gene sets):
+    """Figure 4C (culture days 33, 40 and 47, months 6 and 12, graft pool median), 4D and S6C (graft pools against random
+    gene sets):
     promoter and distal accessibility of the gene groups in Augsornworawat 2023."""
     input:
         ok=FIG4_OK,
@@ -123,8 +126,8 @@ rule figure4_chromatin:
 
 
 rule figure4_chromatin_relative:
-    """Figure 4D (Zhu 2023, days 21, 32 and 39) and S8B (Hickey 2023, small intestine and colon): each gene group's
-    promoter accessibility against the typical gene of the same cell type."""
+    """Figure 4C (Zhu 2023, days 21, 32 and 39) and S6B (Hickey 2023, small intestine and colon): the promoter
+    accessibility of each gene group against the typical gene of the same cell type."""
     input:
         ok=FIG4_OK,
         script=script("figure4", "chromatin_promoters_relative.R"),

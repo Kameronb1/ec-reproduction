@@ -1,59 +1,94 @@
-# Supplementary Figure S1B: agreement with intestinal EC (Spearman rho, median over the intestinal studies) with each
-# donor or sample weighted equally (colored; triangle: a study with one donor or sample), against the pooled value of
-# Figure 2A (grey). Rows: intestinal studies, the six SC-islet studies (SC-SIC, SC-beta, SC-alpha in three lanes), HIO
-# graft. Grey band: the range of the intestinal studies against each other.
+# Figure S1B: percent of cells classified as EC within each published label of the four test studies, with the
+# detection (dot size) and mean log expression among detecting cells (dot color) of the four markers.
+lab_B <- read_table("C_primary_labels.tsv")
+hio <- read_table("hio_BC_classifier_calls_by_label.tsv")
+hio_calls <- read_table("intermediate/hio_four_marker_calls.tsv")
+hio_tab <- aggregate(cbind(n, rule_called) ~ author_label, hio, sum)
+# the McCauley 2023 per-label sums equal the HIO graft cells and the HIO graft cells classified as EC
+stopifnot(sum(hio_tab$rule_called) == sum(hio_calls$arm_id == "GSE214852_WT" & hio_calls$presentation_class == "HIGH_CONFIDENCE_EC"),
+          sum(hio_tab$n) == sum(hio_calls$arm_id == "GSE214852_WT"))
+lab_B <- rbind(lab_B[c("family", "author_label_original", "author_label_class", "n", "called")],
+               data.frame(family = "hio", author_label_original = hio_tab$author_label,
+                          author_label_class = ifelse(hio_tab$author_label == "Endocrine_1", "EXPLICIT_EC", "TERMINAL_NON_EC_EEC"),
+                          n = hio_tab$n, called = hio_tab$rule_called))
+lab_B$rate <- 100 * lab_B$called / lab_B$n
+FAM_B <- c("gut_cell_atlas", "egozi", "hickey", "hio")
+EC_FILL_B <- c(gut_cell_atlas = EC_GUT, egozi = EC_GUT, hickey = EC_GUT, hio = EC_HIO)
+CLASS_FILL <- c(TERMINAL_NON_EC_EEC = OTHER_EEC, BROAD_EEC_PARENT_UNRESOLVED = UNRES, ENDOCRINE_PROGENITOR = PROG)
+lab_B$fill <- ifelse(lab_B$author_label_class == "EXPLICIT_EC", EC_FILL_B[lab_B$family], CLASS_FILL[lab_B$author_label_class])
+stopifnot(all(lab_B$family %in% FAM_B), !anyNA(lab_B$fill), all(lab_B$rate[lab_B$author_label_class == "ENDOCRINE_PROGENITOR"] == 0))
+lab_B <- lab_B[order(match(lab_B$family, FAM_B)), ]       # rows keep the table order within each study
+mm <- read_table("C_marker_detection.tsv")
+GENES_B <- c("TPH1", "SLC18A1", "FEV", "LMX1A")
+FILL_LIM <- c(3, 8); RAMP <- grDevices::colorRampPalette(c("#FEE5D9", "#FB6A4A", "#99000D"))(240)
+fill_of <- function(v) RAMP[pmax(1, pmin(240, 1 + round(239 * (pmin(pmax(v, FILL_LIM[1]), FILL_LIM[2]) - FILL_LIM[1]) / diff(FILL_LIM))))]
+DOT_MAX <- .085                                            # diameter (in) of a dot for 100% of cells with a read
 
-BB <- read_table("dots_pooled_vs_balanced.tsv")
-BB$study_name <- ifelse(BB$study %in% names(GSE), GSE[BB$study], BB$study)
-BB$study_name[BB$study_name == "McCauley 2023 both organoids"] <- "McCauley 2023"
-INT_ORDER <- c("Elmentaite 2020 + 2021", "Egozi 2021", "Hickey 2023")
-LANE <- c(SC_SIC = .22, SC_BETA = 0, SC_ALPHA = -.22)                      # lanes inside an SC-islet study row
-SEC_B <- c("Intestinal EC vs other EEC", "SC-islet studies", "HIO graft EC vs other EEC")
-y <- 0; ysB <- numeric(0); rowsB <- data.frame()
-ysB[SEC_B[1]] <- y; y <- y - 1
-for (s in INT_ORDER) { rowsB <- rbind(rowsB, data.frame(name = s, y = y, sec = 1)); y <- y - 1 }
-y <- y - .25; ysB[SEC_B[2]] <- y; y <- y - 1.15
-for (s in SC_ORDER) { rowsB <- rbind(rowsB, data.frame(name = s, y = y, sec = 2)); y <- y - 1.3 }
-y <- y + .15 - .25; ysB[SEC_B[3]] <- y; y <- y - 1
-rowsB <- rbind(rowsB, data.frame(name = "McCauley 2023", y = y, sec = 3))
-BB$y <- rowsB$y[match(BB$study_name, rowsB$name)] + ifelse(BB$population %in% names(LANE), LANE[BB$population], 0)
-if (anyNA(BB$y)) stop("panel B: a study without a row")
-BB$one <- BB$flag_min5 == "ONE_UNIT"; BB$col <- POPCOL[BB$population]
-BAND_B <- range(BB$balanced_min5[BB$population == "GUT_EC"])
-YL_B <- c(min(rowsB$y) - .6, max(ysB) + .6)
-SEP_B <- ysB[-1] + .62
-SECR_B <- do.call(rbind, lapply(1:3, function(q) { r <- rowsB$y[rowsB$sec == q]; data.frame(lo = min(r) - .5, hi = max(r) + .5) }))
-GRID_B <- do.call(rbind, lapply(c(0, .2, .4), function(v) data.frame(v = v, SECR_B, col = if (v == 0) "grey55" else "#E4E4E4", lw = if (v == 0) .25 else .2)))
-pB_dots <- ggplot(BB) +
-  geom_rect(data = SECR_B, aes(xmin = BAND_B[1], xmax = BAND_B[2], ymin = lo, ymax = hi), fill = "#E6E6E6", inherit.aes = FALSE) +   # within the sections, not over their headers
-  geom_hline(yintercept = SEP_B, colour = "grey85", linewidth = .25) +
-  geom_segment(data = GRID_B, aes(x = v, xend = v, y = lo, yend = hi, colour = I(col), linewidth = I(lw)), inherit.aes = FALSE) +   # zero line and grid, within the sections
-  geom_segment(aes(x = pooled, xend = balanced_min5, y = y, yend = y), colour = "grey70", linewidth = .3) +
-  geom_point(aes(pooled, y), colour = "grey45", size = .9, stroke = 0, shape = 16) +
-  geom_point(data = BB[!BB$one, ], aes(balanced_min5, y, fill = I(col)), shape = 21, colour = "black", size = 1.55, stroke = EDGE) +
-  geom_point(data = BB[BB$one, ], aes(balanced_min5, y, fill = I(col)), shape = 24, colour = "black", size = 1.45, stroke = EDGE) +
-  scale_x_continuous(limits = c(-.1, .45), breaks = c(0, .2, .4), labels = c("0", "0.2", "0.4"), expand = c(0, 0)) +
-  scale_y_continuous(limits = YL_B, expand = c(0, 0)) +
-  labs(x = "Agreement with intestinal
-EC (Spearman ρ)", y = NULL) +
-  theme_pg("none") + theme(axis.text.y = element_blank())
-LAB_B <- rbind(data.frame(y = ysB, txt = SEC_B, face = "bold", x = 0, hj = 0), data.frame(y = rowsB$y, txt = rowsB$name, face = "plain", x = 1, hj = 1))
-pB_lab <- ggplot(LAB_B) + geom_text(aes(x, y, label = txt, hjust = hj, fontface = face), size = MM, family = FONT, vjust = .5) + coord_cartesian(clip = "off") +
-  scale_x_continuous(limits = c(0, 1), expand = c(0, 0)) + scale_y_continuous(limits = YL_B, expand = c(0, 0)) + theme_void() +
-  labs(x = " ") + theme(plot.margin = margin(1, 3, 1, 0), axis.title.x = element_text(size = PT, family = FONT))
-B_LAB_W <- 1.17
-pB <- pB_lab + pB_dots + plot_layout(widths = unit(c(B_LAB_W, 1), c("in", "null")))
+PITCH_B <- .11; TITLE_H <- .15
+draw_B <- function(x0, y0, w) {
+  lw <- max(vapply(lab_B$author_label_original, str_w, 0)) + .06      # label column
+  col_p <- .21
+  xb <- x0 + lw; xd1 <- x0 + w - DOT_MAX / 2 - .02 - 3 * col_p          # first dot column center
+  bw <- (xd1 - DOT_MAX / 2 - .14 - xb) - max(str_w("123/260")) - .05    # inches for 100%
+  # gene names, italic, at 45 degrees above the dot columns, ending just above the first study title
+  ytop <- y0 + .40
+  for (j in seq_along(GENES_B)) txt(GENES_B[j], xd1 + (j - 1) * col_p - .03, ytop - .02, just = c("left", "bottom"), rot = 45, face = "italic")
+  y <- ytop; rows <- list(); k <- 0; blocks <- list()
+  for (f in FAM_B) {
+    txt(TITLE_B[[f]][1], x0, y + .015, face = "bold")
+    txt(TITLE_B[[f]][2], x0 + str_w(TITLE_B[[f]][1], face = "bold") + .06, y + .015)
+    y <- y + TITLE_H
+    d <- lab_B[lab_B$family == f, ]
+    for (i in seq_len(nrow(d))) {
+      k <- k + 1; yc <- y + (i - .5) * PITCH_B
+      if (i %% 2 == 1) rect_at(x0, yc - PITCH_B / 2, w, PITCH_B, fill = "#F2F2F2")
+      rows[[k]] <- list(d = d[i, ], yc = yc)
+    }
+    blocks[[f]] <- c(y, y + nrow(d) * PITCH_B); y <- y + nrow(d) * PITCH_B + .03
+    seg_at(x0, y - .015, x0 + w, y - .015, lwd = .5)
+  }
+  ybot <- y - .015
+  for (bl in blocks) for (v in c(0, 50, 100)) seg_at(xb + bw * v / 100, bl[1], xb + bw * v / 100, bl[2], col = "#DADADA", lwd = .4)   # grid only behind rows
+  for (r in rows) {
+    d <- r$d; yc <- r$yc
+    txt(d$author_label_original, xb - .05, yc, just = c("right", "centre"))
+    if (d$rate > 0) rect_at(xb, yc - .036, bw * d$rate / 100, .072, fill = d$fill)
+    txt(sprintf("%s/%s", format(d$called, big.mark = ","), format(d$n, big.mark = ",")), xb + bw * d$rate / 100 + .04, yc,
+        just = c("left", "centre"))
+    for (j in seq_along(GENES_B)) {
+      m <- mm[mm$family == d$family & mm$author_label_original == d$author_label_original & mm$gene == GENES_B[j], ]
+      stopifnot(nrow(m) == 1, m$n == d$n)
+      if (m$cells_detecting > 0)
+        grid.points(unit(xd1 + (j - 1) * col_p, "in"), unit(H - yc, "in"), pch = 21,
+                    size = unit(DOT_MAX * sqrt(m$share_detecting), "in"),
+                    gp = gpar(col = "black", fill = fill_of(m$mean_log_detecting), lwd = .3))
+    }
+  }
+  seg_at(xb, ybot, xb + bw, ybot, lwd = .6)
+  for (v in c(0, 50, 100)) { seg_at(xb + bw * v / 100, ybot, xb + bw * v / 100, ybot + .03, lwd = .6)
+    txt(paste0(v, "%"), xb + bw * v / 100, ybot + .045, just = c("centre", "top")) }
+  txt("Classified as EC (% of cells with that label)", xb + bw / 2, ybot + .045 + 1.15 * LINE, just = c("centre", "top"))
+  # keys
+  yk <- ybot + .045 + 2.45 * LINE + .06
+  key_row(list(k_multi("EC, published label", c(EC_GUT, EC_HIO)), k_square("Other terminal EEC", OTHER_EEC),
+               k_square("Unresolved EEC", UNRES)), x0, yk, width = w)
+  yk2 <- yk + 1.6 * LINE
+  t1 <- "Cells with a read:"; t2 <- "Mean log expression among them:"; labs <- c("25%", "50%", "100%"); sz <- c(.25, .5, 1)
+  tot <- str_w(t1) + .06 + sum(vapply(labs, str_w, 0) + .17) + .2 + str_w(t2) + .06 + str_w("3") + .04 + .45 + .04 + str_w("8+")
+  x <- x0 + (w - tot) / 2
+  txt(t1, x, yk2, just = c("left", "centre")); x <- x + str_w(t1) + .06
+  for (i in 1:3) { grid.points(unit(x + .05, "in"), unit(H - yk2, "in"), pch = 21, size = unit(DOT_MAX * sqrt(sz[i]), "in"),
+                               gp = gpar(col = "black", fill = "#333333", lwd = .3))
+    txt(labs[i], x + .12, yk2, just = c("left", "centre")); x <- x + str_w(labs[i]) + .17 }
+  x <- x + .2; txt(t2, x, yk2, just = c("left", "centre")); x <- x + str_w(t2) + .06
+  txt("3", x, yk2, just = c("left", "centre")); x <- x + str_w("3") + .04
+  grid.raster(matrix(RAMP, nrow = 1), x = unit(x, "in"), y = unit(H - yk2, "in"), width = unit(.45, "in"), height = unit(.08, "in"),
+              just = c("left", "centre"), interpolate = FALSE)
+  txt("8+", x + .49, yk2, just = c("left", "centre"))
+  yk2 + .07
+}
 
-draw_panel <- function() draw_after_72dpi(function() {
-  letter("B", B_X - .15 - .05, ROW1); place(pB, B_X, ROW1, B_W, B_H)
-  key_row(list(item("SC-SIC", function(x, y) sym_box(x, y, COL[["sc_sic"]], .1), .14), item("SC-beta", function(x, y) sym_box(x, y, COL[["beta"]], .1), .14),
-               item("SC-alpha", function(x, y) sym_box(x, y, COL[["alpha"]], .1), .14)), B_X, B_W, KEY_B_Y)
-  key_row(list(item("Donors or samples weighted equally", function(x, y) sym_dot(x, y, "grey45"), .14)), B_X, B_W, KEY_B_Y + .15)
-  # the triangle entry says why one-sample studies sit off the pooled dot; two lines, the second under the first's text
-  TRI1 <- "One donor or sample: only the intestinal"; TRI2 <- "side is reweighted"
-  key_row(list(item(TRI1, function(x, y) sym_tri(x, y, "grey45"), .14)), B_X, B_W, KEY_B_Y + .30)
-  tx(TRI2, B_X + (B_W - (.14 + str_in(TRI1))) / 2 + .14, KEY_B_Y + .30 + KEY_B_LINE)
-  key_row(list(item("Pooled cells (Fig. 2A)", function(x, y) grid.points(unit(x, "in"), unit(H - y, "in"), pch = 16, size = unit(.045, "in"), gp = gpar(col = "grey45")), .12)),
-          B_X, B_W, KEY_B_Y + .45 + KEY_B_LINE)
-  key_row(list(item("Range among intestinal studies", function(x, y) sym_box(x, y, "#E6E6E6"), .22)), B_X, B_W, KEY_B_Y + .60 + KEY_B_LINE)
-})
+draw_panel <- function() {
+  letter("B", 2.62, .12)
+  stopifnot(draw_B(2.80, .14, R - 2.80) == S1_B_BOTTOM)
+}

@@ -1,6 +1,6 @@
-# Figure 4B: for each of the eleven rows, the share of SC-SICs and SC-beta cells with a four-marker score at or above the
-# cutoff, from the start (open circle) to the graft or extended culture (arrowhead), samples weighted equally (left), and
-# the four EC markers' mean expression change (right); label table of study, line and end point and samples start -> end.
+# Figure 4B: median expression difference from primary intestinal EC (log2; dashed line) of SC-SIC, SC-beta and SC-alpha on
+# the gene groups G1, G2 and G3, as an arrow from the start of each row (open circle) to its end; behind each arrow a pale bar
+# spans the middle half of the group genes at the end. Rows are labeled by study and "Line: start -> end".
 
 source(file.path(dirname(PLOT_SCRIPT), "page.R"))
-draw_panel <- function() { draw_letter("B"); draw_fm() }
+draw_panel <- function() { draw_letter("B"); draw_gg() }

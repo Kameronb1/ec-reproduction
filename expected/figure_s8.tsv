@@ -1,3 +1,5 @@
 output	expected	mode	key_columns	rel_tolerance	reason
-s2_cholesterol_tiles.tsv	s2_cholesterol_tiles.tsv	exact			Table drawn in S8A: the per-gene tiles
-s2_cholesterol_medians.tsv	s2_cholesterol_medians.tsv	exact			Table drawn in S8A: the median bars (Balboa 2022 stage 7 wk 0 -> wk 3 is in the table but not drawn)
+panel_a_values.tsv	panel_a_values.tsv	exact			Values drawn in S8A
+panel_b_values.tsv	panel_b_values.tsv	exact			Arrows drawn in S8B: before and after means
+panel_b_samples.tsv	panel_b_samples.tsv	exact			Per-sample shares that the S8B arrows average
+panel_a_header_counts.tsv	panel_a_header_counts.tsv	exact			Studies and cells printed in the S8A column headers

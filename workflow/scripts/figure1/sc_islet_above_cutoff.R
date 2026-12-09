@@ -1,6 +1,6 @@
 # Figure 1E: the share of each SC-islet study's SC-SIC and SC-beta cells whose four-marker score is above the cutoff of
-# the label-free four-marker EC classifier (fitted on primary intestinal cells, Supplementary Figure S2A).
-# The scores and the cutoff are results of the classifier (Supplementary Figures S2 and S3); the cutoff must equal the
+# the label-free four-marker EC classifier (fitted on primary intestinal cells, Supplementary Figure S1A).
+# The scores and the cutoff are results of the classifier (Supplementary Figure S1); the cutoff must equal the
 # fitted constants' ec_core_cutoff. Share = round(100 * mean(score > cutoff)), whole percent.
 # Inputs:  scores     study / class / score of every scored mature endocrine cell of the six SC-islet studies (gzipped)
 #          cutoff     the cutoff (one column, cutoff)

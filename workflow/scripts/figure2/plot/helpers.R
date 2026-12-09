@@ -14,9 +14,10 @@ A_plot     0.08   0.171  2.31   2.02
 B_plot     2.50   0.13   4.95   2.12
 C_plot     0.08   2.40   2.27   3.45
 C_key      0.08   5.95   2.27   NA
-D_ytitle   2.68   2.42   NA     NA
-D_plot     2.42   2.70   2.36   3.15
-D_key      2.42   5.95   2.36   NA
+V_plot     2.42   2.40   2.36   1.30
+D_ytitle   2.45   3.82   NA     NA
+D_plot     2.42   4.10   2.36   2.00
+D_key      2.42   6.20   2.36   0.60
 E_plot     4.84   2.56   2.61   3.45
 E_key      4.84   6.11   2.61   NA
 ")
@@ -73,8 +74,6 @@ plot_at <- function(p, item) { b <- at(item); draw_at(p, b[["x"]], b[["y"]], b[[
 # Key items: a symbol drawn from x (row top y), its label w_sym to the right of x.
 dot_item <- function(label, col) list(label = label, w_sym = .14, draw = function(x, y)
   grid.points(x = unit(x + .04, "in"), y = unit(H - y - .04, "in"), pch = 16, size = unit(.085, "in"), gp = gpar(col = col, fill = col, lwd = .8)))
-ring_item <- function(label, col, fontsize, lwd) list(label = label, w_sym = .14, draw = function(x, y)   # an open ring, as ggplot draws shape 1
-  grid.points(x = unit(x + .04, "in"), y = unit(H - y - .04, "in"), pch = 1, size = unit(1, "char"), gp = gpar(col = col, fontsize = fontsize, lwd = lwd)))
 text_item <- function(label) list(label = label, w_sym = 0, draw = function(x, y) invisible())          # a label alone
 
 # A row of key items centered in [left, left + width], row top at y.

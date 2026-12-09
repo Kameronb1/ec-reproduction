@@ -1,0 +1,3 @@
+panel	shows	outputs	script	plot	image	box
+Figure S2A	The 34 G2 genes in the primary intestinal EC, HIO graft EC and SC-SICs of each study: log2(1 + CPM) of counts pooled over the samples of the study; the nine genes higher in SC-SICs first.	g2_g3_pooled_levels.tsv,gene_order.tsv,column_counts.tsv	pooled_levels.R	plot/S2A.R	S2A.png	0,0,4500,2650
+Figure S2B	The 84 G3 genes in the primary intestinal EC, HIO graft EC and SC-SICs of each study: log2(1 + CPM) of counts pooled over the samples of the study.	g2_g3_pooled_levels.tsv,gene_order.tsv,column_counts.tsv	pooled_levels.R	plot/S2B.R	S2B.png	0,2650,4500,3161

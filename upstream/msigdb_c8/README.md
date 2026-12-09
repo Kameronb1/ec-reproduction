@@ -1,6 +1,6 @@
 # MSigDB C8 cell type signature gene sets
 
-The cell-type enrichments of Figures 2E and S5B test gene lists against MSigDB collection C8, release 2026.1.Hs.
+The cell-type enrichments of Figures 2E and S3B test gene lists against MSigDB collection C8, release 2026.1.Hs.
 
 ## Source
 
@@ -20,14 +20,14 @@ Rscript export_c8_members.R <cache_root> <out_dir>
 `<cache_root>/R/msigdbr/` must hold `msigdb.2026.1.zip` and its two .rds members. Before it writes any file, the script stops unless:
 
 - the three cache files match the SHA-256 values above;
-- msigdbr's output and the raw cached data frame hold the same multiset of (set, symbol) pairs;
+- the msigdbr output and the raw cached data frame hold the same multiset of (set, symbol) pairs;
 - msigdbr did not remap symbols or modify the cache.
 
 It writes three files:
 
 | File | SHA-256 | Content |
 |---|---|---|
-| `c8_members_msigdb_2026.1.Hs.tsv` | `bed98a6e75060e1ead2e9155eb3ffe3695a37bb1e352eb9b42a5dd6cdc79ae2e` | the exact table the enrichment receives (`gs_name`, `gene_symbol`, in msigdbr's row order and multiplicity) plus set and gene identifiers: 157,637 rows, 866 sets, 20,573 symbols |
+| `c8_members_msigdb_2026.1.Hs.tsv` | `bed98a6e75060e1ead2e9155eb3ffe3695a37bb1e352eb9b42a5dd6cdc79ae2e` | the exact table the enrichment receives (`gs_name`, `gene_symbol`, in the msigdbr row order and multiplicity) plus set and gene identifiers: 157,637 rows, 866 sets, 20,573 symbols |
 | `c8_set_citations_msigdb_2026.1.Hs.tsv` | `6631a4a226218543ab8dc8ff8f70647b31c1e6a040545dbb27b3df8fc8ceb9d7` | one row per set: PMID, GEO ID, exact source table, gene counts |
 | `export_summary.tsv` | | row, set and symbol counts, and the R and package versions |
 
@@ -35,7 +35,7 @@ The checksums are those of an export under R 4.6.1 on Windows, with msigdbr 26.1
 
 175 rows of the members table repeat a (set, symbol) pair because several source genes map to one symbol. They are kept because the enrichment receives them. All 866 sets carry a source PMID.
 
-Every C8 term tested or called in Figures 2E and S5B is in this export.
+Every C8 term tested or called in Figures 2E and S3B is in this export.
 
 ## Terms and attribution
 

@@ -1,7 +1,6 @@
 # Figure 1: the six SC-islet studies on their display embeddings and the SC-SIC share of each (C), serotonin transcript
 # co-detection and the number of the three genes per cell (D), and the four-marker score of SC-islet cells against the
-# classifier's cutoff (E). The islet hormone table drawn in Supplementary Figure S1A is written here too, by the script
-# that writes D's gene counts. E reads the classifier results of the Supplementary Figure S2-S3 unit.
+# cutoff of the classifier (E). E reads the classifier results of the Supplementary Figure S1 unit (figure_s1).
 
 FIG1_OK = str(RESULTS / "figure1_inputs_verified.txt")
 FIG1_CELLS = data("figure1/endocrine_display_cells.tsv.gz")
@@ -48,20 +47,19 @@ rule figure1_serotonin_gene_count:
         codetection=result("figure1", "serotonin_codetection.tsv"),
     output:
         gene_count=result("figure1", "serotonin_gene_count.tsv"),
-        groups=result("figure1", "hormones_by_group.tsv"),
     params:
         script=script("figure1", "serotonin_gene_count.R"),
     shell:
         '"{RSCRIPT}" "{params.script}" cells="{input.cells}" ' + FIG1_SOUPX_ARGS + ' codetection="{input.codetection}" '
-        'out_count="{output.gene_count}" out_groups="{output.groups}"'
+        'out_count="{output.gene_count}"'
 
 
 rule figure1_sc_islet_above_cutoff:
     input:
         ok=FIG1_OK,
-        scores=result("figure_s2_s3", "sc_islet_scores_by_cell.tsv.gz"),
-        cutoff=result("figure_s2_s3", "sc_islet_cutoff.tsv"),
-        constants=result("figure_s2_s3", "fitted_constants.json"),
+        scores=result("figure_s1", "sc_islet_scores_by_cell.tsv.gz"),
+        cutoff=result("figure_s1", "sc_islet_cutoff.tsv"),
+        constants=result("figure_s1", "fitted_constants.json"),
     output:
         result("figure1", "sc_islet_above_cutoff.tsv"),
     params:

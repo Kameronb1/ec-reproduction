@@ -1,18 +1,18 @@
 output	expected	mode	key_columns	rel_tolerance	reason
 f4b_composition.tsv	f4b_composition.tsv	exact			Table drawn in 4A (Augsornworawat 2023 stage 6 week 2 on the graft-object labels)
-s1_composition.tsv	s1_composition.tsv	exact			Table drawn in Figure S7
-row_samples.tsv	row_samples.tsv	exact			Samples at each row end (4A sample counts; read by levels.R and the Figure S8 cholesterol rule)
-C_cells.tsv.gz	C_cells.tsv.gz	exact			Per-cell four-marker score, weight and call of every SC-SIC and SC-beta cell at each row end (behind 4B); compared after decompression
-four_marker_row_shares.tsv	four_marker_row_shares.tsv	exact			Table drawn in 4B (left): share of cells at or above the cutoff per row end; equals the share classified as EC
-C_bars.tsv	C_bars.tsv	exact			Table drawn in 4B (right): the four markers' expression change
-E_group_gaps.tsv	E_group_gaps.tsv	exact			Table drawn in 4C (the arrows)
-E_end_spread.tsv	E_end_spread.tsv	exact			Table drawn in 4C (the pale bars: 25th to 75th percentile of the group's genes at the end point)
-c5_culture_within_pops_wk2to4.tsv	c5_culture_within_pops_wk2to4.tsv	exact			Weeks 2-4 of 4D (Augsornworawat 2023); the plot checks the drawn weeks against it
+s1_composition.tsv	s1_composition.tsv	exact			Table drawn in Figure S5
+row_samples.tsv	row_samples.tsv	exact			Samples at each row end (4A sample counts; read by levels.R and the Figure S6A cholesterol rule)
+C_cells.tsv.gz	C_cells.tsv.gz	exact			Per-cell four-marker score, weight and call of every SC-SIC and SC-beta cell at each row end (behind Figure S6D); compared after decompression
+four_marker_row_shares.tsv	four_marker_row_shares.tsv	exact			Table drawn in Figure S6D (left): share of cells at or above the cutoff per row end; equals the share classified as EC
+C_bars.tsv	C_bars.tsv	exact			Table drawn in Figure S6D (right): the expression change of the four markers
+E_group_gaps.tsv	E_group_gaps.tsv	exact			Table drawn in 4B (the arrows)
+E_end_spread.tsv	E_end_spread.tsv	exact			Table drawn in 4B (the pale bars: 25th to 75th percentile of the genes of the group at the end point)
+c5_culture_within_pops_wk2to4.tsv	c5_culture_within_pops_wk2to4.tsv	exact			Weeks 2-4 of 4C (Augsornworawat 2023); the plot checks the drawn weeks against it
 c5_culture_per_gene.tsv	c5_culture_per_gene.tsv	exact			Per-gene values behind the weeks 2-4 table (not drawn)
-c5_culture_extended.tsv	c5_culture_extended.tsv	exact			Table drawn in 4D (Augsornworawat 2023: weeks 2-4, months 6 and 12, median of the three grafts)
-c5_culture_extended_per_gene.tsv	c5_culture_extended_per_gene.tsv	exact			Per-gene table behind the 4D bars (25th-75th percentile of each group's genes per sample)
+c5_culture_extended.tsv	c5_culture_extended.tsv	exact			Table drawn in 4C (Augsornworawat 2023: weeks 2-4, months 6 and 12, median of the three grafts)
+c5_culture_extended_per_gene.tsv	c5_culture_extended_per_gene.tsv	exact			Per-gene table behind the 4C bars (25th-75th percentile of the genes of each group per sample)
 c5_graft_relative.tsv	c5_graft_relative.tsv	exact			SC-SIC rows of c5_graft_relative_by_population.tsv (not drawn)
-c5_graft_relative_by_population.tsv	c5_graft_relative_by_population.tsv	exact			Table drawn in 4E (distal rows) and Figure S8C (promoter rows)
-c5_graft_window_agreement.tsv	c5_graft_window_agreement.tsv	exact			Promoter and distal calls of 4E and S8C; the plot takes the window to draw from it
-c5_relative_zhu_hickey.tsv	c5_relative_zhu_hickey.tsv	exact			Table drawn in 4D (Zhu 2023) and Figure S8B (Hickey 2023)
-c5_relative_zhu_hickey_per_gene.tsv	c5_relative_zhu_hickey_per_gene.tsv	exact			Per-gene table behind 4D (Zhu 2023) and Figure S8B (not drawn)
+c5_graft_relative_by_population.tsv	c5_graft_relative_by_population.tsv	exact			Table drawn in 4D (distal rows) and Figure S6C (promoter rows)
+c5_graft_window_agreement.tsv	c5_graft_window_agreement.tsv	exact			Promoter and distal calls of 4D and S6C; the plot takes the window to draw from it
+c5_relative_zhu_hickey.tsv	c5_relative_zhu_hickey.tsv	exact			Table drawn in 4C (Zhu 2023) and Figure S6B (Hickey 2023)
+c5_relative_zhu_hickey_per_gene.tsv	c5_relative_zhu_hickey_per_gene.tsv	exact			Per-gene table behind 4C (Zhu 2023) and Figure S6B (not drawn)

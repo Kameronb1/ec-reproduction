@@ -1,0 +1,5 @@
+output	expected	mode	key_columns	rel_tolerance	reason
+gene_signatures.tsv.gz	gene_signatures.tsv.gz	exact			Marker check reported in the Methods: the fold changes of each gene; compared after decompression
+concordance.tsv	concordance.tsv	exact			"Marker check reported in the Methods: Spearman rho of each population (rows ""without them"": without the marker genes)"
+share_two_fold.tsv	share_two_fold.tsv	exact			Marker check reported in the Methods: signature genes also up 2-fold in each population
+genes_before_after.tsv.gz	genes_before_after.tsv.gz	exact			Ambient-RNA and cell-removal check reported in the Methods: each tested gene before and after each check; compared after decompression

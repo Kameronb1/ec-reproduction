@@ -1,8 +1,9 @@
 # Figure 1D: transcripts for making and storing serotonin in the same cell. For each study and cell group (groups of at
 # least 30 cells), the share of cells with TPH1, DDC and SLC18A1 detected after ambient-RNA correction: one dot per study
-# (single-nucleus studies white with a ring in the group's color), a grey line spans the studies. The last column
+# (single-nucleus studies white with a ring in the group color), a grey line spans the studies. The last column
 # stacks, per cell group, the share of cells with all three, two, one or none of the genes (mean of the studies'
-# shares). Row labels give each group's number of studies and cells; key below. Gene symbols in the headers are italic.
+# shares). Row labels give the number of studies and cells of each group; the intestinal EC and SC-SIC labels are bold. Key
+# below. Gene symbols in the headers are italic.
 
 NUC <- c("Hickey 2023", "Augsornworawat 2023")             # single-nucleus studies
 # The tables name the primary intestine groups "Gut ..." and the HIO graft group "HIO EC"; the figure names them
@@ -50,7 +51,7 @@ KB$row <- factor(klab[KB$grp], levels = levels(KL$row))
 KB$block <- factor(KBLOCK[KB$grp], levels = c("Intestine", "SC-islet", "Adult islet"), labels = levels(KL$block))
 KB$measure <- factor(MEAS[["count"]], levels = MEAS)
 
-SHIFT_D <- .282                                             # the content sits this much above the row's top margin
+SHIFT_D <- .282                                             # the content sits this much above the top margin of the row
 # The plot fills row D; its top margin is 26 pt less the shift (ggplot2 margins are in points of 1/72.27 in).
 draw_D <- function(PH, shift) {
   p <- ggplot(KL, aes(share, row)) +
@@ -78,6 +79,14 @@ draw_D <- function(PH, shift) {
           legend.margin = margin(0, 0, 0, 0), legend.box.margin = margin(-3, 0, 0, 0), plot.margin = margin(26 - shift * 72.27, 9, 2, 10.5),
           strip.clip = "off")                                # "Intestine" is longer than its three-row strip
   gt <- ggplotGrob(p)
+  # the two rows the paper compares, intestinal EC and SC-SIC, have bold row labels
+  bold_rows <- function(g) {
+    if (inherits(g, "text") && length(g$label) > 0) {
+      f <- ifelse(grepl("^(Intestinal EC|SC-SIC)\\b", g$label), "bold", "plain"); g$gp$fontface <- f; g$gp$font <- NULL; return(g) }
+    if (!is.null(g$children)) g$children <- do.call(gList, lapply(g$children, bold_rows))
+    if (!is.null(g$grobs)) g$grobs <- lapply(g$grobs, bold_rows)
+    g }
+  for (i in which(grepl("^axis-l", gt$layout$name))) gt$grobs[[i]] <- bold_rows(gt$grobs[[i]])
   # the first header line of strips 1-3, gene symbols italic, top 3.4 pt below the strip top
   st <- gt$layout[grepl("^strip-t", gt$layout$name), ]; st <- st[order(st$l), ]
   for (j in seq_along(STRIP_LINE1)) { parts <- STRIP_LINE1[[j]]

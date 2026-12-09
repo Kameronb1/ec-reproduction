@@ -1,11 +1,11 @@
 # Figure 3A and 3B: expression of the three gene groups in every population, from per-sample pseudobulk sums.
 #
-# Level of a gene in a profile = log2(1 + CPM) of the profile's summed raw counts, CPM over the profile's full-cell library.
+# Level of a gene in a profile = log2(1 + CPM) of the summed raw counts of the profile, CPM over the full-cell library of the profile.
 #   3A  one profile per sample and population (samples with at least 10 cells of the population); per profile and group,
-#       the median level over the group's genes. Also the median over the group's genes of (level - primary intestinal EC
+#       the median level over the genes of the group. Also the median over the genes of the group of (level - primary intestinal EC
 #       reference), the reference being the per-gene mean of the three intestinal studies' pooled levels (Elmentaite 2020
 #       and 2021 averaged first).
-#   3B  the 28 G1 genes, counts pooled over all samples of a study's population (intestinal EC, HIO graft EC, SC-SICs).
+#   3B  the 28 G1 genes, counts pooled over all samples of the population of a study (intestinal EC, HIO graft EC, SC-SICs).
 # The seven Elmentaite 2020 donors with Crohn's disease and the adult islet donor listed as excluded in the adult islet
 # roster are left out.
 #
@@ -65,7 +65,7 @@ fam_pool <- function(fam) { x <- POP[pop == "Primary intestinal EC" & family_id 
 REF <- ((fam_pool("SF_ELMENTAITE2021_GUT_ATLAS") + fam_pool("SF_ELMENTAITE2020_DEVGUT")) / 2 +
           fam_pool("SF_HICKEY2023_ADULT_EEC") + fam_pool("SF_EGOZI2021_DEVELOPMENTAL_EEC")) / 3
 
-# 3A: per profile and group, the median over the group's genes
+# 3A: per profile and group, the median over the genes of the group
 long <- data.table(sample_id = rep(colnames(LV), each = nrow(LV)), gene = rep(rownames(LV), ncol(LV)), level = as.vector(LV))
 long <- merge(S[, .(sample_id, pop, study, unit, n_cells, lib, nuclei, used_to_define)], long, by = "sample_id")
 long[, g := GG$g[match(gene, GG$gene)]]
@@ -75,7 +75,7 @@ med <- long[, .(genes = .N, median_level = median(level), median_gap_to_primary_
 setorder(med, pop, study, unit, g)
 fwrite(med, A[["medians"]], sep = "\t")
 
-# 3B: the 28 G1 genes, counts summed over a study's samples divided by the summed full-cell library
+# 3B: the 28 G1 genes, counts summed over the samples of a study divided by the summed full-cell library
 g1 <- GG[g == "G1"][order(-abs(paneld_t))]$gene
 col_pool <- function(src_k, popname, fams) { x <- POP[src == src_k & pop == popname & family_id %in% fams]
   stopifnot(nrow(x) > 0); pooled(src_k, x$group, x$lib)[g1] }

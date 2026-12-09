@@ -1,5 +1,5 @@
-# Figure 4A (each row's start and end samples) and 4B (cells classified as EC by the label-free four-marker EC
-# classifier, start and end of each row).
+# Figure 4A (each row's start and end samples) and Supplementary Figure S6D (cells classified as EC by the label-free
+# four-marker EC classifier, start and end of each row).
 #
 # Rows compare SC-islets before and after a change: in vitro -> graft (eight rows) or earlier -> later in vitro culture
 # (three rows). The Balboa 2022 3-month grafts (row B-0-M3) are pooled: their three samples count as one sample.

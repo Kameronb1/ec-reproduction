@@ -1,4 +1,4 @@
-"""Figure 5C: what CDX2 knockout does to the gene groups of Figure 2 in SC-SIC, SC-beta and SC-alpha (Zhu 2023,
+"""Figures 5D and 5E: what CDX2 knockout does to the gene groups of Figure 2 in SC-SIC, SC-beta and SC-alpha (Zhu 2023,
 GSE202493: day-21 H1 SC-islets, one CDX2 wild-type library MM844 and one knockout library MM845).
 
 Cell types are the labels transferred from Zhu 2023's reference with published labels (all-stage arm; see

@@ -4,7 +4,7 @@
                                    intestinal EC in 2C.
   G2 shared EC genes:              up in intestinal EC in all three intestinal studies, in the SC-SIC program, and not
                                    lower in SC-SICs in 2C.
-  G3 separate SC-SIC program:      in the SC-SIC program, up in intestinal EC in at most one intestinal study, and
+  G3 SC-SIC-specific program:      in the SC-SIC program, up in intestinal EC in at most one intestinal study, and
                                    higher in SC-SICs in 2C.
 The SC-SIC program is the genes up >= 2-fold (log2 CPM, pooled counts) in SC-SICs against the other endocrine
 cells with published labels in at least 5 of the 6 SC-islet studies. Genes up in exactly two intestinal studies

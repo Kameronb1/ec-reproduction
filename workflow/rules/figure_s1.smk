@@ -1,93 +1,172 @@
-# Supplementary Figure S1: controls for Figures 1 and 2. A: islet hormone transcripts per cell group (its table is
-# written by the Figure 1 unit, hormones_by_group.tsv); B: Figure 2A's agreement with intestinal EC when every donor or
-# sample counts once; C: each population's fold changes against the intestinal EC signature, gene by gene; D: Figure
-# 2C's genes after ambient-RNA correction and after removing cells with other cell types' reads.
-# Rules marked resources heavy_r=1 load the 2.2 GB SC-islet count matrix or the intestinal cell matrix; with
+# Supplementary Figure S1: the label-free four-marker EC classifier. Its fit on the 1,164 fitting cells (the seven
+# pediatric Crohn's disease donors of Elmentaite 2020 left out; S1A), the cells it classifies as EC within the published
+# labels of the four test studies (S1B), the marker-free map and clusters of the fitting cells (S1C-D), and SC-SICs and
+# other SC endocrine cells classified as EC (S1E).
+# Three results are read by other figures: fitted_constants.json (the constants of the classifier),
+# sc_islet_scores_by_cell.tsv.gz and sc_islet_cutoff.tsv (the four-marker score of every SC-islet cell, and the cutoff).
+# Rules marked resources heavy_r=1 hold the fitting-cell matrix or the full count matrix of a test study in memory; with
 # --resources heavy_r=1 they run one at a time.
 
-S1_OK = str(RESULTS / "figure_s1_inputs_verified.txt")
-S1_PB = "shared/ec_identity_pseudobulk/"
-S1_PB_FILES = [S1_PB + t + s for t in ("gut_primary", "sc", "hio_mccauley_endocrine1")
-               for s in ("_sums.tsv.gz", "_detected.tsv.gz", "_groups.tsv")]
-S1_SC_COUNTS = ["shared/sc_endocrine_counts/" + f for f in
-                ("metadata.tsv", "genes.txt", "counts_indptr.i32", "counts_indices.i32", "counts_data.i32")]
-_S1_INPUTS = [r["file"] for r in read_tsv(REPO / "inputs" / "figure_s1.tsv")]
-S1_SC_SAMPLES = [f for f in _S1_INPUTS if f.startswith("shared/sc_sic_sample_pseudobulk/")]
-S1_GSE199636 = [f for f in _S1_INPUTS if f.startswith("shared/gse199636_sic_pseudobulk/")]
-S1_SOUPX_CAPTURES = [f for f in _S1_INPUTS if f.startswith("figure3_supp/s3/gut_soupx_captures/")]
+FS1_OK = str(RESULTS / "figure_s1_inputs_verified.txt")
+FS1_MATRIX = dict(
+    matrix=data("shared/fitting_matrix/fitting_matrix.f64le"),
+    features=data("shared/fitting_matrix/features.tsv"),
+    cells=data("shared/fitting_matrix/cells.tsv"),
+    meta=data("shared/fitting_matrix/cell_metadata.tsv.gz"),
+    roster=data("shared/gut_reference_roster/gut_reference_roster.json"),
+)
+FS1_MATRIX_ARGS = ('matrix="{input.matrix}" features="{input.features}" cells="{input.cells}" meta="{input.meta}" '
+                    'roster="{input.roster}" ')
+FS1_H5AD = [data(f"figure2/heldout_studies/{s}.h5ad") for s in ("gut_cell_atlas", "hickey", "egozi")]
+FS1_HIO_CELLS = data("shared/gse214852_hio/cells.tsv")
 
 
-rule figure_s1_agreement_per_donor:
+def fs1(name):
+    return result("figure_s1", name)
+
+
+rule figure_s1_marker_fit:
     input:
-        ok=S1_OK,
-        script=script("figure_s1", "agreement_per_donor.py"),
-        lib=script("figure_s1", "signature_lib.py"),
-        pb=[data(f) for f in S1_PB_FILES],
-        sc=[data(f) for f in S1_SC_COUNTS],
+        ok=FS1_OK,
+        **FS1_MATRIX,
     output:
-        result("figure_s1", "dots_pooled_vs_balanced.tsv"),
-    params:
-        pb=data("shared/ec_identity_pseudobulk"),
-        sc=data("shared/sc_endocrine_counts"),
+        fit=fs1("fitted_constants.json"),
+        cells_out=fs1("fitting_cell_classes.tsv.gz"),
+        counts=fs1("fitting_class_counts.tsv"),
+        hio=fs1("intermediate/hpsc_cell_classes.tsv.gz"),
     resources:
         heavy_r=1,
-    shell:
-        '"{PYTHON}" "{input.script}" lib="{input.lib}" pb="{params.pb}" sc_counts="{params.sc}" out="{output}"'
-
-
-rule figure_s1_signature_scatter:
-    input:
-        ok=S1_OK,
-        script=script("figure_s1", "signature_scatter.py"),
-        lib=script("figure_s1", "signature_lib.py"),
-        pb=[data(S1_PB + "hio_mccauley_endocrine1" + s) for s in ("_sums.tsv.gz", "_detected.tsv.gz", "_groups.tsv")],
-        gut=data("shared/ec_identity/gut_source_fold_changes.tsv.gz"),
-        signatures=data("shared/ec_identity/q1_gene_signatures.tsv.gz"),
-    output:
-        genes=result("figure_s1", "gene_signatures.tsv.gz"),
-        concordance=result("figure_s1", "concordance.tsv"),
     params:
-        pb=data("shared/ec_identity_pseudobulk"),
+        script=script("figure_s1", "marker_fit.R"),
     shell:
-        '"{PYTHON}" "{input.script}" lib="{input.lib}" pb="{params.pb}" gut="{input.gut}" signatures="{input.signatures}" '
-        'out_genes="{output.genes}" out_concordance="{output.concordance}"'
+        '"{RSCRIPT}" "{params.script}" ' + FS1_MATRIX_ARGS +
+        'fit_out="{output.fit}" cells_out="{output.cells_out}" counts_out="{output.counts}" hio_cells_out="{output.hio}"'
 
 
-rule figure_s1_share_two_fold:
+rule figure_s1_four_marker_fit:
     input:
-        ok=S1_OK,
-        script=script("figure_s1", "share_two_fold.py"),
-        genes=result("figure_s1", "gene_signatures.tsv.gz"),
+        ok=FS1_OK,
+        constants=fs1("fitted_constants.json"),
+        **FS1_MATRIX,
     output:
-        result("figure_s1", "share_two_fold.tsv"),
-    shell:
-        '"{PYTHON}" "{input.script}" genes="{input.genes}" out="{output}"'
-
-
-rule figure_s1_artifact_checks:
-    input:
-        ok=S1_OK,
-        script=script("figure_s1", "artifact_checks.R"),
-        analysis=data("shared/gut_reference_analysis.rds"),
-        sc_files=[data(f) for f in S1_SC_SAMPLES],
-        g6_files=[data(f) for f in S1_GSE199636],
-        donor_fit=data("shared/sc_sic_vs_gut_donor_block/contrast_donor_block_levels.tsv.gz"),
-        captures=[data(f) for f in S1_SOUPX_CAPTURES],
-        sc_soupx=data("figure3_supp/s3/sic_counts_raw_and_soupx.rds"),
-        gut_doublets=data("figure3_supp/s3/cells.tsv.gz"),
-        sc_doublets=data("figure3_supp/s3/sc_sic_cells.tsv.gz"),
-    output:
-        result("figure_s1", "genes_before_after.tsv.gz"),
-    params:
-        sc_groups=data("shared/sc_sic_sample_pseudobulk/groups.tsv.gz"),
-        sc_pb=data("shared/sc_sic_sample_pseudobulk"),
-        g6_groups=data("shared/gse199636_sic_pseudobulk/groups.tsv"),
-        g6_pb=data("shared/gse199636_sic_pseudobulk"),
-        captures=data("figure3_supp/s3/gut_soupx_captures"),
+        hist=fs1("A_histogram.tsv"),
+        curves=fs1("A_mixture_curves.tsv"),
+        hio=fs1("intermediate/hio_four_marker_calls.tsv"),
     resources:
         heavy_r=1,
+    params:
+        script=script("figure_s1", "four_marker_fit.R"),
     shell:
-        '"{RSCRIPT}" "{input.script}" analysis="{input.analysis}" sc_groups="{params.sc_groups}" sc_pb="{params.sc_pb}" '
-        'gse199636_groups="{params.g6_groups}" gse199636_pb="{params.g6_pb}" donor_fit="{input.donor_fit}" '
-        'gut_soupx="{params.captures}" sc_soupx="{input.sc_soupx}" gut_doublets="{input.gut_doublets}" '
-        'sc_doublets="{input.sc_doublets}" out="{output}"'
+        '"{RSCRIPT}" "{params.script}" ' + FS1_MATRIX_ARGS +
+        'constants="{input.constants}" hist="{output.hist}" curves="{output.curves}" hio="{output.hio}"'
+
+
+
+rule figure_s1_umap:
+    input:
+        ok=FS1_OK,
+        classes=fs1("fitting_cell_classes.tsv.gz"),
+        **FS1_MATRIX,
+    output:
+        coords=fs1("umap_coordinates.tsv.gz"),
+        embeddings=fs1("harmony_embeddings.tsv.gz"),
+    resources:
+        heavy_r=1,
+    params:
+        script=script("figure_s1", "umap.R"),
+    shell:
+        '"{RSCRIPT}" "{params.script}" ' + FS1_MATRIX_ARGS +
+        'classes="{input.classes}" coords="{output.coords}" embeddings="{output.embeddings}"'
+
+
+rule figure_s1_clusters:
+    input:
+        ok=FS1_OK,
+        classes=fs1("fitting_cell_classes.tsv.gz"),
+        embeddings=fs1("harmony_embeddings.tsv.gz"),
+        **FS1_MATRIX,
+    output:
+        summary=fs1("cluster_summary.tsv"),
+        assign=fs1("cell_clusters.tsv.gz"),
+    resources:
+        heavy_r=1,
+    params:
+        script=script("figure_s1", "clusters.R"),
+    shell:
+        '"{RSCRIPT}" "{params.script}" ' + FS1_MATRIX_ARGS +
+        'classes="{input.classes}" embeddings="{input.embeddings}" summary="{output.summary}" assign="{output.assign}"'
+
+
+rule figure_s1_heldout_marker_calls:
+    input:
+        ok=FS1_OK,
+        fit=fs1("fitted_constants.json"),
+        h5ad=FS1_H5AD,
+    output:
+        labels=fs1("C_primary_labels.tsv"),
+        cells=fs1("intermediate/heldout_cells.tsv"),
+    resources:
+        heavy_r=1,
+    params:
+        script=script("figure_s1", "heldout_marker_calls.R"),
+    shell:
+        '"{RSCRIPT}" "{params.script}" fit="{input.fit}" h5ad_gut_cell_atlas="{input.h5ad[0]}" '
+        'h5ad_hickey="{input.h5ad[1]}" h5ad_egozi="{input.h5ad[2]}" labels="{output.labels}" cells="{output.cells}"'
+
+
+rule figure_s1_hio_calls_by_label:
+    input:
+        ok=FS1_OK,
+        cells=FS1_HIO_CELLS,
+        hio=fs1("intermediate/hio_four_marker_calls.tsv"),
+    output:
+        fs1("hio_BC_classifier_calls_by_label.tsv"),
+    params:
+        script=script("figure_s1", "hio_calls_by_label.R"),
+    shell:
+        '"{RSCRIPT}" "{params.script}" cells="{input.cells}" hio="{input.hio}" bc="{output}"'
+
+
+rule figure_s1_marker_detection:
+    input:
+        ok=FS1_OK,
+        cells=fs1("intermediate/heldout_cells.tsv"),
+        h5ad=FS1_H5AD,
+        counts=data("shared/gse214852_hio/counts.mtx"),
+        genes=data("shared/gse214852_hio/genes.txt"),
+        hio_cells=FS1_HIO_CELLS,
+        hio=fs1("intermediate/hio_four_marker_calls.tsv"),
+        labels=fs1("C_primary_labels.tsv"),
+        bc=fs1("hio_BC_classifier_calls_by_label.tsv"),
+    output:
+        fs1("C_marker_detection.tsv"),
+    params:
+        script=script("figure_s1", "c_marker_detection.R"),
+    shell:
+        '"{RSCRIPT}" "{params.script}" cells="{input.cells}" h5ad_gut_cell_atlas="{input.h5ad[0]}" '
+        'h5ad_hickey="{input.h5ad[1]}" h5ad_egozi="{input.h5ad[2]}" counts="{input.counts}" genes="{input.genes}" '
+        'hio_cells="{input.hio_cells}" hio="{input.hio}" labels="{input.labels}" bc="{input.bc}" out="{output}"'
+
+
+
+
+
+
+rule figure_s1_sc_islet_scores:
+    input:
+        ok=FS1_OK,
+        constants=fs1("fitted_constants.json"),
+        metadata=data("shared/sc_endocrine_counts/metadata.tsv"),
+        graphs=data("figure3_supp/s2/sc_graphs.rds"),
+        counts=data("figure3_supp/s2/sc_panel_gene_counts.tsv.gz"),
+        cells=data("figure3/f3_03_scores_mature_endocrine.tsv.gz"),
+    output:
+        scores=fs1("sc_islet_scores_by_cell.tsv.gz"),
+        cutoff=fs1("sc_islet_cutoff.tsv"),
+        classified=fs1("classified_by_study.tsv"),
+    params:
+        script=script("figure_s1", "score_sc_islet.R"),
+    shell:
+        '"{RSCRIPT}" "{params.script}" constants="{input.constants}" metadata="{input.metadata}" graphs="{input.graphs}" '
+        'counts="{input.counts}" cells="{input.cells}" scores="{output.scores}" cutoff="{output.cutoff}" '
+        'classified="{output.classified}"'

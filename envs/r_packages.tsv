@@ -9,6 +9,7 @@ ggplot2	4.0.3	CRAN
 patchwork	1.3.2	CRAN
 scales	1.4.0	CRAN
 png	0.1.9	CRAN
+readxl	1.6.0	CRAN
 gtable	0.3.6	CRAN
 ggrepel	0.9.8	CRAN
 ggridges	0.5.7	CRAN

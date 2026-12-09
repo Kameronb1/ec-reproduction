@@ -1,46 +1,40 @@
-# Supplementary Figure S8: cholesterol synthesis genes in grafts and extended culture (A). Panels B and C draw the
-# chromatin tables of the Figure 4 unit; this rule reads that unit's row table (samples at each row end).
-# The rule holds the intestinal reference matrix in memory (resources heavy_r=1).
+# Supplementary Figure S8: serotonin receptor genes and SLC6A4 (SERT) in SC-islet and adult islet beta, alpha and delta
+# cells (S8A), and HTR1F, SLC6A4, MAOA and MAOB in SC-beta and SC-alpha before and after the eight graft and three
+# extended-culture comparisons of Figure 4 (S8B).
 
 FIGS8_OK = str(RESULTS / "figure_s8_inputs_verified.txt")
-S8_TREES = ["GSE167880", "GSE151117", "GSE139535", "GSE185036_S6D2", "GSE185036_10wpt", "GSE202497", "GSE114412"]
 
 
-def s8_tree_files():
-    """Inputs tree1..tree7 (profiles, genes, counts) in the order the script expects."""
-    files = {}
-    for i, t in enumerate(S8_TREES, start=1):
-        for part, name in [("profiles", "profiles.tsv"), ("genes", "genes.tsv"), ("counts", "counts.tsv.gz")]:
-            files[f"tree{i}_{part}"] = data(f"figure4/pseudobulk/{t}/{name}")
-    return files
-
-
-rule figure_s8_cholesterol_culture:
-    """Figure S8A: change of the 26 measured Reactome cholesterol biosynthesis genes per row and cell type, and their
-    median."""
+rule figure_s8_receptor_detection:
+    """Figure S8A: share of cells with each receptor gene and SLC6A4 detected after ambient-RNA correction, per study
+    and cell group, and the studies and cells counted in the column headers."""
     input:
         ok=FIGS8_OK,
-        script=script("figure_s8", "cholesterol_culture.R"),
-        **s8_tree_files(),
-        gut=data("shared/gut_reference_analysis.rds"),
-        universe=data("shared/gene_groups/universe_paneld_tested.txt"),
-        nuc_profiles=data("figure4/gse199636_recount/profiles.tsv"),
-        nuc_pseudobulk=data("figure4/gse199636_recount/pseudobulk_counts.tsv.gz"),
-        soupx_profiles=data("figure4/soupx_graft_profiles.tsv"),
-        soupx_pseudobulk=data("figure4/soupx_graft_pseudobulk.tsv.gz"),
-        rows=result("figure4", "row_samples.tsv"),
-        comparisons=data("figure4/comparisons_whole_cell.tsv"),
-        chol=data("figure4/cholesterol_biosynthesis_genes.tsv"),
-        zhu_alpha_profiles=data("figure4/sc_alpha_profiles/GSE202497/profiles.tsv"),
-        zhu_alpha_counts=data("figure4/sc_alpha_profiles/GSE202497/counts.tsv.gz"),
-        veres_alpha_profiles=data("figure4/sc_alpha_profiles/GSE114412/profiles.tsv"),
-        veres_alpha_counts=data("figure4/sc_alpha_profiles/GSE114412/counts.tsv.gz"),
+        cells=data("figure1/endocrine_display_cells.tsv.gz"),
+        sc=data("supp_serotonin/sc_islet_soupx_receptor_genes.tsv.gz"),
+        adult=data("supp_serotonin/adult_islet_soupx_receptor_genes.tsv.gz"),
     output:
-        tiles=result("figure_s8", "s2_cholesterol_tiles.tsv"),
-        medians=result("figure_s8", "s2_cholesterol_medians.tsv"),
+        out=result("figure_s8", "panel_a_values.tsv"),
+        headers=result("figure_s8", "panel_a_header_counts.tsv"),
     params:
-        args=lambda wildcards, input: " ".join(f'{k}="{v}"' for k, v in input.items() if k not in ("ok", "script")),
-    resources:
-        heavy_r=1,
+        script=script("figure_s8", "receptor_detection.R"),
     shell:
-        '"{RSCRIPT}" "{input.script}" {params.args} tiles="{output.tiles}" medians="{output.medians}"'
+        '"{RSCRIPT}" "{params.script}" cells="{input.cells}" sc="{input.sc}" adult="{input.adult}" '
+        'out="{output.out}" headers="{output.headers}"'
+
+
+rule figure_s8_neighbors_after_grafting:
+    """Figure S8B: per-sample shares of SC-beta and SC-alpha with HTR1F, SLC6A4, MAOA and MAOB detected, and the mean of
+    each side of every comparison."""
+    input:
+        ok=FIGS8_OK,
+        cells=data("supp_serotonin/graft_culture_cells_soupx_panel.tsv.gz"),
+        samples=data("supp_serotonin/graft_culture_samples.tsv.gz"),
+    output:
+        values=result("figure_s8", "panel_b_values.tsv"),
+        samples_out=result("figure_s8", "panel_b_samples.tsv"),
+    params:
+        script=script("figure_s8", "neighbors_after_grafting.R"),
+    shell:
+        '"{RSCRIPT}" "{params.script}" cells="{input.cells}" samples="{input.samples}" '
+        'values="{output.values}" samples_out="{output.samples_out}"'

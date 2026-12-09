@@ -149,8 +149,11 @@ GS.index.name = "gene"
 if set(hio_g["class"]) != {"EC", "OTHER_EEC"}:
     sys.exit("HIO classes are not EC / OTHER_EEC")
 HIO = {}
-for name, um in (("McCauley 2023 both organoids", hio_g.unit.isin(["wt1", "wt2"])),
-                 ("McCauley 2023 organoid wt1", hio_g.unit == "wt1"), ("McCauley 2023 organoid wt2", hio_g.unit == "wt2")):
+HIO_UNITS = ["wt1.1", "wt1.2", "wt2"]   # the three HIO graft samples (libraries), one organoid each
+if sorted(set(hio_g.unit)) != HIO_UNITS:
+    sys.exit("HIO units are not wt1.1, wt1.2, wt2")
+for name, um in [("McCauley 2023 all three organoids", hio_g.unit.isin(HIO_UNITS))] + [
+                (f"McCauley 2023 organoid {u}", hio_g.unit == u) for u in HIO_UNITS]:
     HIO[name] = contrast(hio_s, hio_d, hio_g, {"A": um & (hio_g["class"] == "EC"), "B": um & (hio_g["class"] == "OTHER_EEC")}, "A", "B")
 
 POP_ROW = {"GUT_EC": "Gut EC vs other gut EEC", "SC_SIC": "SC-SIC vs other SC endocrine", "SC_BETA": "SC-beta vs other SC endocrine",

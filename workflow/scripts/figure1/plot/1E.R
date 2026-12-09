@@ -1,11 +1,11 @@
 # Figure 1E: four-marker score of SC-islet cells, one row per study. In each row the SC-SIC, SC-beta and other
 # endocrine cells (mostly SC-alpha and -delta) each get a density scaled to its own peak; the dashed line is the cutoff
 # of the four-marker EC classifier fitted on intestinal cells; at the right, the share of SC-SIC and of SC-beta cells
-# above it. The scores and the cutoff come from the classifier unit (Supplementary Figures S2 and S3).
+# above it. The scores and the cutoff come from the classifier unit (Supplementary Figure S1).
 suppressPackageStartupMessages(library(ggridges))
 
-E_bc <- read_table("sc_islet_scores_by_cell.tsv.gz", figure = "figure_s2_s3")
-E_cutoff <- read_table("sc_islet_cutoff.tsv", figure = "figure_s2_s3")$cutoff
+E_bc <- read_table("sc_islet_scores_by_cell.tsv.gz", figure = "figure_s1")
+E_cutoff <- read_table("sc_islet_cutoff.tsv", figure = "figure_s1")$cutoff
 E_top <- read_table("sc_islet_above_cutoff.tsv")                                             # rows top to bottom
 E_COLS <- c("SC-SIC" = "#AA3377", "SC-beta" = "#4477AA", "Other endocrine" = "#8C8C8C")
 E_bc$who <- factor(ifelse(E_bc$class == "SC_SIC", "SC-SIC", ifelse(E_bc$class == "SC_BETA", "SC-beta", "Other endocrine")), rev(names(E_COLS)))

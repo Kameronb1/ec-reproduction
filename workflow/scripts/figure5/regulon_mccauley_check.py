@@ -1,4 +1,4 @@
-"""Figure S9A (McCauley 2023 HIO graft EC column): check of the selected candidate regulators (Figure 5B) in McCauley
+"""Figure S7A (McCauley 2023 HIO graft EC column): check of the selected candidate regulators (Figure 5B) in McCauley
 2023 human intestinal organoid grafts (GSE214852), on the published labels.
 
 What it computes. For every regulon of every selected factor (program_values from regulon_selection.py): whether the

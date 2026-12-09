@@ -1,5 +1,6 @@
-# Drawing helpers of the Figure S4 panels (the same sizes, colors, theme and key shapes as Figure 3). Sourced by
-# workflow/scripts/common/draw_panel.R, which defines the page size W x H (inches) and DPI.
+# Drawing helpers of the Figure S4 panels A and B (the same sizes, colors, theme and key shapes as Figure 3), and the
+# page layout both panels share. Sourced by workflow/scripts/common/draw_panel.R, which defines the page size W x H
+# (inches) and DPI.
 suppressPackageStartupMessages({ library(grid); library(ggplot2); library(data.table) })
 
 FONT <- "Arial"; PT <- 7.5; PT_GENE <- 7
@@ -10,7 +11,7 @@ POP_COL <- c("Primary intestinal EC" = "#43A5B6", "Other primary EEC" = "#8C8C8C
              "Adult islet beta" = "#1C3A63", "Adult islet alpha" = "#0B4F26")
 
 # A panel drawn on a canvas of its own, w x h inches (whole pixels), then placed with its top-left corner at page
-# pixel (x, y). draw() uses inches from the canvas's top-left corner (XU, YU below).
+# pixel (x, y). draw() uses inches from the top-left corner of the canvas (XU, YU below).
 panel_canvas <- function(x, y, w, h, draw) {
   w_px <- round(w * DPI); h_px <- round(h * DPI)
   f <- tempfile(fileext = ".png")
@@ -70,56 +71,23 @@ tick_item <- function(label) key_item(label, .11, function(x, y)
 letter_at <- function(l, x, y) grid.text(l, x = unit(x, "in"), y = unit(H - y, "in"), just = c("left", "top"), gp = gp(11, "bold"))
 
 # the gene groups as named in the figures
-GLAB <- c(G1 = "G1: EC genes low in SC-SICs (28)", G2 = "G2: shared EC genes (34)", G3 = "G3: separate SC-SIC program (84)")
+GLAB <- c(G1 = "G1: EC genes low in SC-SICs (28)", G2 = "G2: shared EC genes (34)", G3 = "G3: SC-SIC-specific program (84)")
 
-# ---- Figure S4 page: both panels share one page layout (inches from the page's top-left corner) ----
-COLS <- data.table(study = c("Elmentaite 2020 + 2021", "Egozi 2021", "Hickey 2023", "McCauley 2023", "Augsornworawat 2020",
-                             "Balboa 2022", "Du 2022", "Augsornworawat 2023", "Zhu 2023", "Siehler 2024"),
-                   pop = c(rep("Primary intestinal EC", 3), "HIO graft EC", rep("SC-SIC", 6)))
-COLS[, label := study][study %in% c("Hickey 2023", "Augsornworawat 2023"), label := paste(study, "(nuclei)")]
-COLS[, grp := as.integer(factor(pop, unique(pop)))]
-L <- as.data.table(read_table("g2_g3_pooled_levels.tsv")); O <- as.data.table(read_table("gene_order.tsv"))
-# the color scale of Figure 3B: magma, stretched toward the low end, from 0 to the ceiling of the 3B values
-B3 <- read_table("g1_pooled_levels.tsv", figure = "figure3"); LV_RANGE <- c(0, ceiling(max(as.matrix(B3[, COLS$study]))))
-MAGMA <- viridisLite::magma(256, begin = .08, end = .96); MAGMA_AT <- seq(0, 1, length.out = 256)^1.5
-lv_col <- function(v) scales::gradient_n_pal(MAGMA, MAGMA_AT, "Lab")(scales::rescale(v, from = LV_RANGE))
-G2A <- O[group == "G2" & part == "higher in SC-SICs"][order(position)]$gene
-G2B <- O[group == "G2" & part == "no significant difference"][order(position)]$gene
-G3O <- O[group == "G3"][order(position)]$gene
-stopifnot(length(G2A) == 9L, length(G2B) == 25L, length(G3O) == 84L)
-lev <- function(genes) as.matrix(L[match(genes, gene), COLS$study, with = FALSE])
+# hairline black edge of the points; grey of the cells outside the colored groups
+EDGE_LWD <- 0.15 * .stroke / 2
+OTHER_COL <- "#A6A6A6"
 
-MARGIN <- .15; X0 <- .30; SGAP <- .15; SW <- (W - MARGIN - .02 - X0 - 2 * SGAP) / 3            # three slots per row
-SX <- X0 + (0:2) * (SW + SGAP)
-M <- with_measure(list(gene_w = max(str_in(L$gene, PT_GENE, "italic")), lab_w = max(str_in(COLS$label, PT_GENE)),
-                       h1 = str_in("Higher in SC-SICs, FDR < 0.05 (9)", PT, "bold"), h2 = str_in("No significant difference (25)", PT, "bold")))
-GG <- .04                                                          # gap between column groups
-CW <- (SW - M$gene_w - .05 - 2 * GG) / nrow(COLS)
-R <- .123                                                          # row pitch
-if (CW < .14) stop("columns narrower than 0.14 in")
-colx <- function(k) SX[k] + M$gene_w + .05 + (seq_len(nrow(COLS)) - .5) * CW + (COLS$grp - 1) * GG   # column centers in slot k
-HDR_H <- .18; SECT_H <- .17
-A_HDR <- .20; A_LAB0 <- A_HDR + HDR_H                             # group header, then rotated column labels
-A_BAR <- A_LAB0 + M$lab_w + .04; A_DATA <- A_BAR + .06 + .04
-A_ROW1 <- A_DATA + SECT_H                                          # first data row
-A_BOT <- A_ROW1 + 9 * R + .06 + SECT_H + 8 * R
-B_HDR <- A_BOT + .22; B_BAR <- B_HDR + HDR_H; B_ROW1 <- B_BAR + .06 + .04
-B_ROWS_END <- B_ROW1 + 28 * R
-
-.VH <- H
-cells <- function(k, y0, genes) {                                  # one block: tiles, group outlines, gene names
-  x <- colx(k); v <- lev(genes); n <- length(genes)
-  for (j in seq_len(nrow(COLS))) grid.rect(XU(x[j]), YU(y0 + (seq_len(n) - .5) * R), width = unit(CW, "in"), height = unit(R, "in"),
-                                           gp = gpar(fill = lv_col(v[, j]), col = "white", lwd = .2 * 72.27 / 25.4))
-  for (q in unique(COLS$grp)) { i <- which(COLS$grp == q)
-    grid.rect(XU(min(x[i]) - CW / 2), YU(y0), width = unit(length(i) * CW, "in"), height = unit(n * R, "in"), just = c("left", "top"),
-              gp = gpar(fill = NA, col = "grey75", lwd = .45)) }
-  grid.text(genes, XU(SX[k] + M$gene_w), YU(y0 + (seq_len(n) - .5) * R), just = c("right", "centre"), gp = gp(PT_GENE, "italic"))
-}
-bars <- function(k, y) { x <- colx(k); for (q in unique(COLS$grp)) { i <- which(COLS$grp == q)
-  grid.rect(XU(min(x[i]) - CW / 2), YU(y), width = unit(length(i) * CW, "in"), height = unit(.06, "in"), just = c("left", "top"),
-            gp = gpar(fill = POP_COL[[COLS$pop[i[1]]]], col = NA)) } }
-labels_up <- function(k, y_base) grid.text(COLS$label, XU(colx(k)), YU(y_base), rot = 90, just = c("left", "centre"), gp = gp(PT_GENE))
-labels_down <- function(k, y_top) grid.text(COLS$label, XU(colx(k)), YU(y_top), rot = 90, just = c("right", "centre"), gp = gp(PT_GENE))
-group_head <- function(lab, col, y) { grid.points(XU(X0 + .10), YU(y + .06), pch = 16, size = unit(.09, "in"), gp = gpar(col = col))
-  grid.text(lab, XU(X0 + .18), YU(y + .06), just = c("left", "centre"), gp = gp(PT, "bold")) }
+# page layout (inches from the top-left of the page). Panel A: rows of the two fetal pancreas studies; its height
+# follows from the row counts. Panel B starts under it.
+ROWS_B <- list(ol = c("Endocrine progenitors", "Beta", "Alpha", "Delta", "Schwann", "Mesenchymal", "Acinar", "Ductal", "Endothelial", "Immune"),
+               yu = c("Trunk", "Tip", "Endocrine progenitors", "Beta", "Alpha", "Delta", "Neuron", "Mesenchymal", "Acinar", "Ductal", "Endothelial", "Immune"))
+B_W <- 7.3; RB <- .16
+HDR_Y <- .04; CHIP_Y <- .17
+SEC_Y <- c(ol = .31, yu = NA); ROW0 <- c(ol = SEC_Y[["ol"]] + .15, yu = NA)
+SEC_Y[["yu"]] <- ROW0[["ol"]] + length(ROWS_B$ol) * RB + .07; ROW0[["yu"]] <- SEC_Y[["yu"]] + .15
+AX_Y <- ROW0[["yu"]] + length(ROWS_B$yu) * RB + .03
+B_KEY_Y <- AX_Y + .38
+B_H <- B_KEY_Y + .14                                              # height of panel A
+X0 <- .10; LET_X <- .04                                           # left edge of both panels; panel letters
+LET_A <- .06; TOP <- .26                                          # letter A; top of panel A
+LET_B <- TOP + B_H + .12; TOP_B <- LET_B + .20                    # letter B; top of panel B

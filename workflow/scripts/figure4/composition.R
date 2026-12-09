@@ -1,18 +1,18 @@
-# Figure 4A and Supplementary Figure S7: mature endocrine composition of every SC-islet sample, from published labels.
+# Figure 4A and Supplementary Figure S5: mature endocrine composition of every SC-islet sample, from published labels.
 #
 # For each sample, cells are counted per published-label category (SC-SIC, SC-alpha, SC-beta, SC-delta, other hormone
 # cells; proliferating alpha cells are "cycling"; everything else, including the other cells labeled as dividing, is
 # "not mature endocrine"), and each mature category is given as a percentage of the sample's mature endocrine cells.
 # Timing and replicate labels come from the publications (table TIMING below). Samples with fewer than 50 mature
 # endocrine cells are flagged "low count". The Figure 4A table additionally flags the Augsornworawat 2023 month 6 and
-# month 12 in vitro samples ("outlier, not interpreted"); the Figure S7 table does not. For Figure 4A the Augsornworawat
-# 2023 stage 6 week 2 sample is counted on the graft-object labels, as are SC-islet 1 and 2 and Figures 4B and 4C; for
-# Figure S7 it is counted on the long-culture labels.
+# month 12 in vitro samples ("outlier, not interpreted"); the Figure S5 table does not. For Figure 4A the Augsornworawat
+# 2023 stage 6 week 2 sample is counted on the graft-object labels, as are SC-islet 1 and 2 and Figures 4B and S6D; for
+# Figure S5 it is counted on the long-culture labels.
 #
 # Inputs: per-sample profile tables of the Balboa 2022, Augsornworawat 2020 (HUES8, WS4corr) and Du 2022 trees;
 # the Zhu 2023 per-cell published labels; the Augsornworawat 2023 recount profiles (per-sample nuclei per label) and
 # its published label groups; counts for Veres 2019 and Siehler 2024.
-# Outputs: f4b=<table for Figure 4A>  s1=<table for Figure S7>
+# Outputs: f4b=<table for Figure 4A>  s1=<table for Figure S5>
 #
 #   Rscript composition.R balboa=... hues8=... ws4=... du_s6d2=... du_10wpt=... zhu=... a23_profiles=... \
 #           a23_groups=... extra=... f4b=... s1=...
@@ -52,11 +52,11 @@ AM <- c(SC_SIC = "SC-SIC", SC_ALPHA = "SC-alpha", SC_BETA = "SC-beta", SC_DELTA 
 # Augsornworawat 2023: SC-islet 1 and 2 carry the graft-object labels (author_label__graft_txp); the culture series and
 # the grafts come from the recount profiles, with proliferating alpha nuclei from the long-culture labels as "cycling".
 # week2_graft = TRUE (Figure 4A): the stage 6 week 2 sample also takes every label from the
-# graft-object layer, as in Figures 4B and 4C; its long-culture proliferating-alpha row is left out (the graft object
+# graft-object layer, as in Figures 4B and S6D; its long-culture proliferating-alpha row is left out (the graft object
 # has no such label). Its rows keep the category order of the long-culture rows (SC-SIC, SC-beta, SC-alpha, SC-delta).
-# week2_graft = FALSE (Figure S7): week 2 on the long-culture labels.
+# week2_graft = FALSE (Figure S5): week 2 on the long-culture labels.
 # pool_m3 = TRUE (Figure 4A): the three Balboa 2022 3-month grafts are counted as one pooled sample, as in Figures
-# 4B and 4C (1 to 33 SC-SIC cells each, too few to read singly); Figure S7 lists them one by one.
+# 4B and S6D (1 to 33 SC-SIC cells each, too few to read singly); Figure S5 lists them one by one.
 M3 <- c("SRR13805903", "SRR13805904", "SRR13805905")
 counts <- function(week2_graft, pool_m3) {
   W2 <- "s6_week2"

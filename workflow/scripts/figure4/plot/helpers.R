@@ -1,6 +1,6 @@
 # Drawing helpers shared by the Figure 4 panels: text size, colors, theme, text and key glyphs placed in page inches
-# (measured from the page's top-left corner), panel positions of a drawn ggplot, and the arrow marks. Sourced by
-# workflow/scripts/common/draw_panel.R before the panel's plot script.
+# (measured from the top-left corner of the page), panel positions of a drawn ggplot, and the arrow marks. Sourced by
+# workflow/scripts/common/draw_panel.R before the plot script of the panel.
 
 W <- 7.5; H <- 10; DPI <- 600; PT <- 7.5                      # page in inches, PNG resolution, base text size (pt)
 open_png <- function(file, w = W, h = H, res = DPI)            # the device the panels are measured on (as the page)
@@ -10,7 +10,7 @@ POP_LAB <- c(SC_SIC = "SC-SIC", SC_BETA = "SC-beta", SC_ALPHA = "SC-alpha")
 GCOL <- c(`SC-SIC` = "#AA3377", `SC-alpha` = "#117733", `SC-beta` = "#4477AA")
 ARW_LEN <- .042; ARW_ANGLE <- 25                               # every arrowhead: .042 in sides, 25 degrees, closed
 ARW <- arrow(length = unit(ARW_LEN, "in"), type = "closed", angle = ARW_ANGLE)
-HEAD_AX0 <- ARW_LEN * cos(ARW_ANGLE * pi / 180)                # the head's length along its axis (in)
+HEAD_AX0 <- ARW_LEN * cos(ARW_ANGLE * pi / 180)                # length of the head along its axis (in)
 HEAD_MIN_IN <- ARW_LEN + 2 / DPI                               # shorter changes are drawn as a bare arrowhead
 STUB_IN <- 1 / (5 * DPI)                                       # a bare head sits on a 0.2 px stub
 PT_SIZE <- .95; PT_STROKE <- .45                               # the open start circle
@@ -26,7 +26,7 @@ th <- function() theme_minimal(base_family = "Arial", base_size = PT) + theme(
   panel.grid.minor = element_blank(), panel.grid.major.y = element_blank(), panel.grid.major.x = element_line(color = "#E4E4E4", linewidth = .2),
   axis.line.x = element_line(color = "black", linewidth = .35), axis.ticks.x = element_line(color = "black", linewidth = .3),
   axis.ticks.length = unit(1.3, "pt"), plot.margin = margin(2, 4, 2, 2), legend.position = "none", plot.title.position = "panel")
-nobg <- function(p) p + theme(plot.background = element_blank())   # the page's row bands show through the plots
+nobg <- function(p) p + theme(plot.background = element_blank())   # the row bands of the page show through the plots
 
 # ---- text metrics on the open device (inches) -----------------------------------------------------------------
 fm <- function(s, size, face, f) { pushViewport(viewport(gp = gpar(fontfamily = "Arial", fontsize = size, fontface = face))); v <- f(s); popViewport(); v }
@@ -70,7 +70,7 @@ arrows_ef <- function(d, col) {                           # shaft, head on a stu
        if (nrow(a)) geom_point(data = a, aes(x = from, y = y), shape = 21, fill = "white", color = col, size = PT_SIZE, stroke = PT_STROKE),
        small_head(z, col, "y")) }
 
-# ---- key glyphs (y = the key line's top; glyphs centred .045 in below it, text top .005 in above it) ----------------
+# ---- key glyphs (y = top of the key line; glyphs centred .045 in below it, text top .005 in above it) ----------------
 key_line <- function(x, y, col, lwd = 1.3, lty = 1, len = .2, butt = FALSE)
   grid.lines(unit(c(x, x + len), "in"), unit(rep(H - y - .045, 2), "in"), gp = if (butt) gpar(col = col, fill = col, lwd = lwd, lty = lty, lineend = "butt") else gpar(col = col, lwd = lwd, lty = lty))
 START_GRAFT_KEY <- c(start = "Start", end = "Graft / extended culture")

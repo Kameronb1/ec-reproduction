@@ -1,4 +1,4 @@
-# Order in which Figure 5A draws its heatmap tiles (heatmap row, regulator). Neighboring tiles' white borders overlap,
+# Order in which Figure 5A draws its heatmap tiles (heatmap row, regulator). The white borders of neighboring tiles overlap,
 # so the drawing order decides a few edge pixels; it carries no other meaning.
 row	tf
 Alpha	ARX

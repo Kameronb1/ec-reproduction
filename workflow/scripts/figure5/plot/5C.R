@@ -1,5 +1,5 @@
-# Figure 5C: the CDX2 knockout's effect within SC-SIC, SC-beta and SC-alpha (knockout minus wild type) on the four EC
-# markers of G2, the other G2 genes and G3, pseudobulk and per-cell detection, against 500 matched random gene sets; key
-# under the panel (helpers.R).
+# Figure 5C: the intestine and adult-islet medians of each candidate regulator against its SC-islet median (two scatters), with
+# the same-direction quadrants shaded, the adult-islet same-direction count and the Spearman correlations; key below
+# (helpers.R).
 
 draw_panel <- function() render_figure5("C")

@@ -1,4 +1,4 @@
-# Display groups of the 34 transcription factors drawn in Figure 5A: the heatmap's column blocks, in drawing order. Groups by each factor's association (EC / SC-SIC, endocrine, islet, intestinal).
+# Display groups of the 34 transcription factors drawn in Figure 5A: the column blocks of the heatmap, in drawing order. Groups by the association of each factor (EC / SC-SIC, endocrine, islet, intestinal).
 group	tf
 EC / SC-SIC association	LMX1A
 EC / SC-SIC association	NEUROD4

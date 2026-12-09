@@ -1,4 +1,4 @@
-"""Figure 5B (and the tables behind Figure S9A and S9B): candidate regulators with reproducible regulons.
+"""Figures 5B and 5C (and the tables behind Figures S7A and S7B): candidate regulators with reproducible regulons.
 
 What it computes. Each network (12 co-expression networks: six SC-islet, Elmentaite 2021 fetal and adult, Hickey 2023,
 Egozi 2021 and two adult-islet networks) predicts regulons: a factor's predicted target set, signed (+) activated or (-)

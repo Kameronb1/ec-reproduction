@@ -13,7 +13,7 @@
 # (tf_expression_pooled_sparse_gut.tsv). Panel 5A table: samples with >= 20 cells, averaged within a study, studies
 # averaged within a column; plus, per regulator, in how many of the six SC-islet studies SC-SIC carries more RNA than
 # SC-beta (f5_5a_regulator_rna.tsv). McCauley 2023 HIO graft EC (GSE214852; EC = the published Endocrine_1 cluster) is
-# computed the same way, one profile per organoid, mean of the two organoids (f5_5a_regulator_rna__hio_mccauley_rows.tsv).
+# computed the same way, one profile per organoid, mean of the three organoids (f5_5a_regulator_rna__hio_mccauley_rows.tsv).
 # Descriptive: RNA levels say nothing about regulator activity.
 #
 # Inputs (name=path): <cohort>_sums / <cohort>_groups for cohort sc, gut_primary, islet, hio
@@ -142,7 +142,7 @@ SET_OF <- setNames(rep(names(SETS), lengths(SETS)), TFS)
 info <- rt(a[["hio_groups"]]); hx <- rt(a[["hio_sums"]]); stopifnot(!anyDuplicated(hx$gene), all(info$group %in% names(hx)))
 hm <- as.matrix(hx[, info$group]); rownames(hm) <- hx$gene; stopifnot(all(hm == floor(hm)), all(colSums(hm) == info$lib))
 info <- info[info$class %in% c("EC", "OTHER_EEC"), ]; hm <- hm[, info$group, drop = FALSE]
-stopifnot(identical(sort(info$unit[info$class == "EC"]), c("wt1", "wt2")), sum(info$n_cells[info$class == "EC"]) == 322L, sum(info$n_cells[info$class == "OTHER_EEC"]) == 276L)
+stopifnot(identical(sort(info$unit[info$class == "EC"]), c("wt1.1", "wt1.2", "wt2")), sum(info$n_cells[info$class == "EC"]) == 322L, sum(info$n_cells[info$class == "OTHER_EEC"]) == 276L)
 lv_h <- thin_levels(hm, info, "hio_graft")
 z <- lv_h[lv_h$population == "EC" & lv_h$min20 & lv_h$tf %in% TFS, ]
 h5a <- aggregate(mean_log2cpm ~ tf, aggregate(mean_log2cpm ~ family + tf, z, mean), mean)

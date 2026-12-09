@@ -1,7 +1,8 @@
 # Figure 2B: correlation (Pearson r) of each sample with three references, primary intestinal EC, adult islet beta
 # cells and adult brain serotonin neurons, one row per group. A sample of a reference group is compared with the mean of
-# the other samples of its group. Black bar: group median. Filled points: whole cells; rings: single nuclei. Key below.
-# positions_b_rows.tsv gives each sample's drawing order and its fixed vertical step within its row (layout only).
+# the other samples of its group. Black bar: group median. Filled points: whole cells; rings: single nuclei. In each column the SC-SIC
+# row (pale pink) and the row of the column reference (pale grey) are shaded. Key below.
+# positions_b_rows.tsv gives the drawing order of each sample and its fixed vertical step within its row (layout only).
 
 suppressPackageStartupMessages(library(data.table))
 mlab <- function(b) vapply(b, function(z) if (is.na(z)) NA_character_ else gsub("-", "−", format(z, trim = TRUE, drop0trailing = TRUE)), "")
@@ -67,5 +68,14 @@ plot_B <- ggplot(L) +
   theme(strip.text = element_text(size = PT, face = "bold", hjust = .5, vjust = 0, lineheight = .9), legend.margin = margin(0, 0, 0, 0),
         legend.box.spacing = unit(3, "pt"), legend.spacing.x = unit(2, "pt"),
         panel.spacing = unit(.08, "in"))
+
+# In each column the SC-SIC row is shaded pale pink and the row of the column reference pale grey, under every other layer.
+B_BAND <- local({ rr <- setNames(seq_along(NAMES), rev(NAMES)); refs <- levels(L$ref)
+  rbind(data.frame(ref = refs, row = rr[["SC-SIC"]], kind = "sic"),
+        data.frame(ref = refs, row = unname(rr[c("Primary intestinal EC", "Adult islet beta", "Brain serotonin neurons, adult")]), kind = "ref")) })
+B_BAND$ref <- factor(B_BAND$ref, levels(L$ref)); stopifnot(nrow(B_BAND) == 6, !anyNA(B_BAND$row))
+B_BAND_FILL <- c(sic = "#F2DCE7", ref = "#E9E9E9")
+plot_B$layers <- c(geom_rect(data = B_BAND, aes(xmin = -Inf, xmax = Inf, ymin = row - .46, ymax = row + .46), fill = unname(B_BAND_FILL[B_BAND$kind]),
+                             colour = NA, inherit.aes = FALSE), plot_B$layers)
 
 draw_panel <- function() plot_at(plot_B, "B_plot")

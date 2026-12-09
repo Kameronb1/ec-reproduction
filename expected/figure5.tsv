@@ -1,20 +1,25 @@
 output	expected	mode	key_columns	rel_tolerance	reason
 regulator_rna/tf_expression_by_sample.tsv	regulator_rna/tf_expression_by_sample.tsv	exact			Table behind 5A: per-sample regulator RNA, from which the 5A table and its per-study strip are built (adult alpha includes Bandesh 2026 Proliferating_Alpha)
 regulator_rna/tf_expression_pooled_sparse_gut.tsv	regulator_rna/tf_expression_pooled_sparse_gut.tsv	exact			Table behind 5A: the pooled profile of the intestinal study with no sample reaching 20 EC cells (Elmentaite 2020)
-regulator_rna/f5_5a_regulator_rna.tsv	regulator_rna/f5_5a_regulator_rna.tsv	rows_unordered			Table drawn in 5A (adult alpha includes Bandesh 2026 Proliferating_Alpha; Elmentaite 2020 and 2021 drawn as one row, the mean of the two). Rows in any order: the order of regulators within a column comes from R's merge(), which does not fix the order of rows sharing a key, and carries no meaning
+regulator_rna/f5_5a_regulator_rna.tsv	regulator_rna/f5_5a_regulator_rna.tsv	rows_unordered			Table drawn in 5A (adult alpha includes Bandesh 2026 Proliferating_Alpha; Elmentaite 2020 and 2021 drawn as one row, the mean of the two). Rows in any order: the order of regulators within a column comes from merge() in R, which does not fix the order of rows sharing a key, and carries no meaning
 regulator_rna/f5_5a_regulator_rna__hio_mccauley_rows.tsv	regulator_rna/f5_5a_regulator_rna__hio_mccauley_rows.tsv	exact			Table drawn in 5A (the McCauley 2023 HIO graft EC row)
 regulons/all_programs.tsv	regulons/all_programs.tsv	exact			Table behind 5B: every regulon with its selection result
-regulons/factors.tsv	regulons/factors.tsv	exact			Table drawn in 5B (the selected factors; also the row list of S9A and S9B)
-regulons/program_values.tsv	regulons/program_values.tsv	exact			Table drawn in 5B (the values of every regulon of the selected factors; also the colors of S9A and the regulons of S9D)
-regulons/gut_parts.tsv	regulons/gut_parts.tsv	exact			Table behind 5B and S9A: the intestinal values of each study part
-regulons/tests.tsv	regulons/tests.tsv	exact			Table drawn in S9B (the q of each factor's lean test)
-regulons/factors_display.tsv	regulons/factors_display.tsv	exact			Table behind S9B: each factor's target tests and display details
-regulons/supplement_values.tsv	regulons/supplement_values.tsv	exact			Values drawn in S9A (intestinal study means) and S9B (G2 and G3 among pooled targets)
-regulons/mccauley2023_values.tsv	regulons/mccauley2023_values.tsv	exact			McCauley 2023 HIO graft EC values on the published labels, drawn in S9A
-cdx2_knockout/genotype_by_label.tsv	cdx2_knockout/genotype_by_label.tsv	exact			Table behind S9C (nuclei per genotype and transferred label)
-cdx2_knockout/figure5d_comparison.tsv	cdx2_knockout/figure5d_comparison.tsv	exact			Table drawn in S9C (beside the shares published in Figure 5D of Zhu 2023)
-cdx2_knockout/group_test/group_effects.tsv	cdx2_knockout/group_test/group_effects.tsv	exact			Table drawn in 5C: the knockout effect on each gene group in SC-SIC, SC-beta and SC-alpha (the study's deposited nuclei) against 500 expression-matched random gene sets
-cdx2_knockout/group_test/nuclei.tsv	cdx2_knockout/group_test/nuclei.tsv	exact			Table behind 5C: nuclei per genotype and cell type
-cdx2_knockout/regulon_targets/set_effects.tsv	cdx2_knockout/regulon_targets/set_effects.tsv	exact			Table behind S9D: the knockout effect on the targets of CDX2's own regulons in SC-SIC, SC-beta and SC-alpha against 500 expression-matched random gene sets; not drawn
-cdx2_knockout/regulon_targets/sets.tsv	cdx2_knockout/regulon_targets/sets.tsv	exact			Genes of each CDX2 regulon target set (current symbol and the name the network used) and whether each is measurable; behind S9D, not drawn
-cdx2_knockout/regulon_targets/context_regulons.tsv	cdx2_knockout/regulon_targets/context_regulons.tsv	exact			Table drawn in S9D (its reproducible scored rows): every scorable regulon of 5B in SC-SIC, each against its own 500 random gene sets
+regulons/factors.tsv	regulons/factors.tsv	exact			Table behind 5B, 5C and S7: the selected regulators
+regulons/program_values.tsv	regulons/program_values.tsv	exact			Table behind 5B, 5C and S7A: the values of every regulon of the selected regulators (also the regulons of S7D)
+regulons/gut_parts.tsv	regulons/gut_parts.tsv	exact			Table behind 5B: the intestinal values of each study part
+regulons/tests.tsv	regulons/tests.tsv	exact			Table drawn in S7B (the q of the lean test of each regulator)
+regulons/factors_display.tsv	regulons/factors_display.tsv	exact			Table behind S7B: the target tests of each regulator and display details
+regulons/supplement_values.tsv	regulons/supplement_values.tsv	exact			Values drawn in S7B (G2 and G3 among pooled targets); its intestinal study means per regulon are not drawn
+regulons/mccauley2023_values.tsv	regulons/mccauley2023_values.tsv	exact			McCauley 2023 HIO graft EC values on the published labels, behind S7A
+regulons/regulator_target_sets.tsv	regulons/regulator_target_sets.tsv	exact			Table drawn in S7A: every target set in the four comparisons (adult islets as other endocrine minus beta) with its color class
+regulons/regulator_medians.tsv	regulons/regulator_medians.tsv	exact			Table drawn in 5B, 5C and S7A: the median of each comparison over the target sets of a regulator, the row order and the bold rows
+regulons/regulator_summary.tsv	regulons/regulator_summary.tsv	exact			Table drawn in 5B, 5C and S7A: regulators whose intestine or adult-islet median has the sign of the SC-islet median, and the Spearman correlation of those medians
+regulons/regulator_hio_counts.tsv	regulons/regulator_hio_counts.tsv	exact			Table drawn in S7A: reproducible target sets of each regulator whose HIO graft EC difference keeps the intestinal direction
+regulons/regulator_hio_total.tsv	regulons/regulator_hio_total.tsv	exact			Table drawn in S7A: the total of the HIO graft EC counts
+cdx2_knockout/genotype_by_label.tsv	cdx2_knockout/genotype_by_label.tsv	exact			Table behind S7C (nuclei per genotype and transferred label)
+cdx2_knockout/figure5d_comparison.tsv	cdx2_knockout/figure5d_comparison.tsv	exact			Table drawn in S7C (beside the shares published in Figure 5D of Zhu 2023)
+cdx2_knockout/group_test/group_effects.tsv	cdx2_knockout/group_test/group_effects.tsv	exact			Table drawn in 5D and 5E: the knockout effect on each gene group in SC-SIC, SC-beta and SC-alpha (the deposited nuclei of the study) against 500 expression-matched random gene sets
+cdx2_knockout/group_test/nuclei.tsv	cdx2_knockout/group_test/nuclei.tsv	exact			Table behind 5D and 5E: nuclei per genotype and cell type
+cdx2_knockout/regulon_targets/set_effects.tsv	cdx2_knockout/regulon_targets/set_effects.tsv	exact			Table behind S7D: the knockout effect on the targets of the CDX2 regulons themselves in SC-SIC, SC-beta and SC-alpha against 500 expression-matched random gene sets; not drawn
+cdx2_knockout/regulon_targets/sets.tsv	cdx2_knockout/regulon_targets/sets.tsv	exact			Genes of each CDX2 regulon target set (current symbol and the name the network used) and whether each is measurable; behind S7D, not drawn
+cdx2_knockout/regulon_targets/context_regulons.tsv	cdx2_knockout/regulon_targets/context_regulons.tsv	exact			Table drawn in S7D (its reproducible scored rows): every scorable regulon of the 5B regulators in SC-SIC, each against its own 500 random gene sets
