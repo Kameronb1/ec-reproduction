@@ -13,7 +13,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 UNITS = ["figure1", "figure2", "figure3", "figure4", "figure5", "figure_s1", "figure_s2", "figure_s3", "figure_s4",
-         "figure_s5", "figure_s6", "figure_s7", "figure_s8", "methods_checks"]
+         "figure_s5", "figure_s6", "figure_s7", "methods_checks"]
 
 
 def rows(path):

@@ -1,3 +1,0 @@
-panel	shows	outputs	script	plot	image	box
-Figure S8A	Share of cells with each serotonin receptor gene and SLC6A4 (SERT) detected (SoupX-corrected count of at least 0.5) in SC-islet and adult islet beta, alpha and delta cells, per study (the cells of Figure 1D)	panel_a_values.tsv,panel_a_header_counts.tsv	receptor_detection.R	plot/S8A.R	S8A.png	47,48,4375,2449
-Figure S8B	HTR1F, SLC6A4, MAOA and MAOB detection (SoupX-corrected count of at least 0.5) in SC-beta and SC-alpha at the start and end of the eight graft and three extended-culture comparisons of Figure 4, each side the mean of its per-sample shares	panel_b_values.tsv,panel_b_samples.tsv	neighbors_after_grafting.R	plot/S8B.R	S8B.png	54,2574,4429,2449

@@ -1,5 +1,0 @@
-output	expected	mode	key_columns	rel_tolerance	reason
-panel_a_values.tsv	panel_a_values.tsv	exact			Values drawn in S8A
-panel_b_values.tsv	panel_b_values.tsv	exact			Arrows drawn in S8B: before and after means
-panel_b_samples.tsv	panel_b_samples.tsv	exact			Per-sample shares that the S8B arrows average
-panel_a_header_counts.tsv	panel_a_header_counts.tsv	exact			Studies and cells printed in the S8A column headers

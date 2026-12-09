@@ -7,7 +7,7 @@ This repository recreates the figure panels of the paper, main and supplementary
 3. The plot script draws the panel from those checked tables.
 4. The drawn image is compared with the published panel.
 
-It covers 43 panels and 6 keys that some panels share, 49 images in all: Figures 1C to 1E, 2A to 2E, 3A to 3D, 4A to 4D and 5A to 5E, and Supplementary Figures S1 to S8. Figures 1A and 1B are not reproduced. The supplementary tables are not reproduced either. Two checks reported in the Methods have no panel and are reproduced as checked tables (`methods_checks`, see below).
+It covers 41 panels and 6 keys that some panels share, 47 images in all: Figures 1C to 1E, 2A to 2E, 3A to 3D, 4A to 4D and 5A to 5E, and Supplementary Figures S1 to S7. Figures 1A and 1B are not reproduced. The supplementary tables are not reproduced either. Two checks reported in the Methods have no panel and are reproduced as checked tables (`methods_checks`, see below).
 
 ## The studies
 
@@ -26,7 +26,7 @@ The label-free four-marker EC classifier is fitted inside the workflow (Figure S
 
 ## What you need
 
-- The input data deposit: Zenodo DOI [10.5281/zenodo.24093050](https://doi.org/10.5281/zenodo.24093050), 250 files, 2.59 GB unpacked. Unpack it into a folder.
+- The input data deposit: Zenodo DOI [10.5281/zenodo.24093050](https://doi.org/10.5281/zenodo.24093050), 246 files, 2.58 GB unpacked. Unpack it into a folder.
 - Three inputs are not in the deposit and are downloaded from their original source instead: MSigDB 2026.1 (Zenodo record 18968178) and two supplementary gene lists of bioRxiv preprints (Figure 3D). Their URLs and checksums are in `inputs/` (rows with origin `url`).
 - Python 3.13 and [Snakemake](https://snakemake.readthedocs.io) 9.23.1: `conda env create -f envs/python.yaml`.
 - R 4.6.1 with the packages in `envs/r_packages.tsv` (CRAN plus Bioconductor 3.23): `Rscript envs/install_r_packages.R`, then `Rscript envs/check_versions.R`. R must have the cairo graphics device (`capabilities("cairo")` is `TRUE`), and the Arial font must be installed.
@@ -96,7 +96,6 @@ Each `<figure>` folder holds one figure:
 | `figure_s5` | S5 |
 | `figure_s6` | S6A, S6B, S6C, S6D, and the key of S6B-C |
 | `figure_s7` | S7A, S7B, S7C, S7D |
-| `figure_s8` | S8A, S8B |
 | `methods_checks` | no panel: the two checks reported in the Methods |
 
 `methods_checks` holds the marker check (the fold changes of each population against the intestinal EC signature, gene by gene: Spearman rho, and the share of signature genes also up 2-fold) and the ambient-RNA and cell-removal check (the Figure 2C differences between SC-SICs and intestinal EC after ambient-RNA correction with SoupX and after removing cells with reads of other cell types). Its tables are compared with the published ones like those of any figure.
@@ -117,7 +116,7 @@ Figures S5 and S7 have no analysis rules of their own; their tables come from Fi
 | `envs/` | the Python environment, the R package versions, scripts to install and check them, and lock files with the exact version of every package |
 | `upstream/` | how the deposited inputs were made from raw public data, and the list of sources |
 
-The folders of the data deposit (`shared/`, `figure1/` to `figure5/`, `figure3_supp/`, `figure_s4/`, `figure_s6/`, `supp_serotonin/`) group the input files; the folder of a file does not say which figure reads it. `inputs/<figure>.tsv` lists the inputs of each figure.
+The folders of the data deposit (`shared/`, `figure1/` to `figure5/`, `figure3_supp/`, `figure_s4/`, `figure_s6/`) group the input files; the folder of a file does not say which figure reads it. `inputs/<figure>.tsv` lists the inputs of each figure.
 
 ## How a panel is drawn
 
@@ -134,7 +133,7 @@ Drawing on the whole page keeps every text and point position the same as in the
 
 The `image_check` setting in `config/config.yaml` picks the comparison:
 
-- **`exact`.** Every pixel must be identical. This holds on the setup the figures were made with: R 4.6.1 on Windows, the cairo PNG device, Arial, and the package versions in `envs/r_packages.tsv`. On that setup all 49 drawn images (43 panels and 6 keys) match exactly.
+- **`exact`.** Every pixel must be identical. This holds on the setup the figures were made with: R 4.6.1 on Windows, the cairo PNG device, Arial, and the package versions in `envs/r_packages.tsv`. On that setup all 47 drawn images (41 panels and 6 keys) match exactly.
 - **`tolerance`** (the default). Other systems draw text and line edges slightly differently, so pixels shift without the picture changing. Both images are averaged over 24 × 24 pixel blocks (1/25 in). No block may differ by more than 64 of 255 levels in any color channel.
 
 Here is how 64 levels was chosen:

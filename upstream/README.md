@@ -78,13 +78,7 @@ Where a detail is unknown, this page says so ("Unknown").
   - `figure3_supp/s3/sic_counts_raw_and_soupx.rds`;
   - `figure1/*_soupx_serotonin_genes.tsv.gz`;
   - `figure4/soupx_graft_*`;
-  - `figure4/graft_marker_counts/soupx.tsv.gz` (section g);
-  - `supp_serotonin/sc_islet_soupx_receptor_genes.tsv.gz` and `supp_serotonin/adult_islet_soupx_receptor_genes.tsv.gz`
-    (raw and corrected counts of the serotonin receptor and transporter genes in SC-islet and adult islet endocrine
-    cells; Figure S8A);
-  - `supp_serotonin/graft_culture_cells_soupx_panel.tsv.gz` and its per-sample summary
-    `supp_serotonin/graft_culture_samples.tsv.gz` (the same genes in the graft and extended culture samples of Figure 4
-    and Figure S6D, corrected as the Figure 4 graft captures; Figure S8B).
+  - `figure4/graft_marker_counts/soupx.tsv.gz` (section g).
 - **Adult islet captures** (Fasolino 2022, Bandesh 2026): the clusters were the labeled endocrine cells only. One
   Fasolino 2022 capture (GSM4453624, 208 cells) is absent from `figure1/adult_islet_soupx_serotonin_genes.tsv.gz`
   because SoupX could not estimate its contamination.
