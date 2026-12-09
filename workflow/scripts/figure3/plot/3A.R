@@ -9,7 +9,13 @@ stopifnot(setequal(unique(M$pop), ORD))
 N_INT <- sum(ORD %in% c("Primary intestinal EC", "Other primary EEC", "HIO graft EC"))
 NS <- M[g == "G1", .N, by = pop]; ROWLAB <- setNames(sprintf("%s (%d)", ORD, NS$N[match(ORD, NS$pop)]), ORD)
 M[, `:=`(y = NR + 1 - match(pop, ORD), facet = factor(GLAB[g], GLAB))]
-set.seed(1); M[, yj := y + runif(.N, -.2, .2)]
+# Vertical spread within a row is for display only: one uniform draw per point (seed 1), in table order, except that the
+# three points of HIO graft sample wt1.2 take the last three draws.
+local({
+  last <- M$pop == "HIO graft EC" & M$unit == "wt1.2"; stopifnot(sum(last) == 3L)
+  v <- numeric(nrow(M)); set.seed(1); v[c(which(!last), which(last))] <- runif(nrow(M), -.2, .2)
+  M[, yj := y + v]
+})
 setorder(M, nuclei)                                        # nuclei (open) drawn on top
 MED <- M[, .(v = median(median_level)), by = .(y, facet)]
 CHIP <- data.table(facet = factor(GLAB, GLAB), fill = GROUP_COL)
