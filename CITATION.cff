@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below. The reference of the paper will be added when it is published."
+title: "Serotonergic islet cell analysis: code to reproduce the figure panels"
+type: software
+authors:
+  - family-names: Bradley
+    given-names: Kameron
+repository-code: "https://github.com/Kameronb1/ec-reproduction"
+license: MIT
+date-released: "2026-12-12"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24093050"
+    description: "Input data deposit read by the workflow"

@@ -1,0 +1,33 @@
+unit_id	author_year	short_name	type_words
+SF_YU2021_ENDODERM:fetal	Yu 2021a	Yu 2021a fetal	fetal intestine
+SF_YU2021_ENDODERM:hio	Yu 2021a	Yu 2021a HIO	HIO
+E-MTAB-9489	Yu 2021a	Yu 2021a fetal (libraries first deposited as E-MTAB-9489)	fetal intestine
+E-MTAB-9906	Yu 2021a	Yu 2021a fetal (libraries first deposited as E-MTAB-9906)	fetal intestine
+SF_GSE214852_HIO_GRAFT	McCauley 2023	McCauley 2023	HIO graft
+SF_ELMENTAITE2020_DEVGUT	Elmentaite 2020	Elmentaite 2020	fetal + child intestine
+SF_ELMENTAITE2020_DEVGUT:fetal	Elmentaite 2020	Elmentaite 2020 fetal	fetal intestine
+SF_ELMENTAITE2020_DEVGUT:child	Elmentaite 2020	Elmentaite 2020 child	child intestine
+SF_ELMENTAITE2021_GUT_ATLAS	Elmentaite 2021	Elmentaite 2021	fetal + adult intestine
+SF_ELMENTAITE2021_GUT_ATLAS:fetal	Elmentaite 2021	Elmentaite 2021 fetal	fetal intestine
+SF_ELMENTAITE2021_GUT_ATLAS:adult	Elmentaite 2021	Elmentaite 2021 adult	adult intestine
+SF_GSE125970_ADULT_INTESTINE	Wang 2020	Wang 2020	adult intestine
+SF_HICKEY2023_ADULT_EEC	Hickey 2023	Hickey 2023	adult intestine
+SF_EGOZI2021_DEVELOPMENTAL_EEC	Egozi 2021	Egozi 2021	fetal + neonatal intestine
+SF_GSE185224_ADULT_REGIONAL_INTESTINE	Burclaff 2022	Burclaff 2022	adult intestine
+SF_AUGSORNWORAWAT2020_SC_TRANSPLANT:hues8	Augsornworawat 2020	Augsornworawat 2020 HUES8	SC-islet (HUES8)
+SF_AUGSORNWORAWAT2020_SC_TRANSPLANT:hues8-graft	Augsornworawat 2020	Augsornworawat 2020 HUES8 graft	SC-islet graft (HUES8)
+SF_AUGSORNWORAWAT2020_SC_TRANSPLANT:ws4-graft	Augsornworawat 2020	Augsornworawat 2020 WS4 graft	SC-islet graft (WS4)
+SF_AUGSORNWORAWAT2020_SC_TRANSPLANT:ws4	Augsornworawat 2020	Augsornworawat 2020 WS4	SC-islet (WS4)
+SF_BALBOA2022_SC_ISLET_MATURATION	Balboa 2022	Balboa 2022	SC-islet
+SF_BALBOA2022_SC_ISLET_MATURATION:graft	Balboa 2022	Balboa 2022 graft	SC-islet graft
+SF_SANDER2023_SC_ISLET_MULTIOME	Zhu 2023	Zhu 2023	SC-islet
+SF_SANDER2023_SC_ISLET_MULTIOME:single-nucleus	Zhu 2023	Zhu 2023 single-nucleus	SC-islet (single-nucleus)
+SF_VERES2019_SC_DIFFERENTIATION	Veres 2019	Veres 2019	SC-islet
+GSE226346	Siehler 2024	Siehler 2024	SC-islet
+SF_HCIPSC	Du 2022	Du 2022	SC-islet
+SF_HCIPSC:graft	Du 2022	Du 2022 graft	SC-islet graft
+SF_CHIOU2022_T1D_ISLET	Fasolino 2022	Fasolino 2022	primary islet
+GSE221156	Bandesh 2026	Bandesh 2026	primary islet
+SF_CELLMETAB2023_FETAL_PANCREAS	Olaniru 2023	Olaniru 2023	fetal pancreas
+SF_YU2021_FETAL_PANCREAS	Yu 2021b	Yu 2021b	fetal pancreas
+GSE199636	Augsornworawat 2023	Augsornworawat 2023	SC-islet

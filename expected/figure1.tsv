@@ -1,0 +1,6 @@
+output	expected	mode	key_columns	rel_tolerance	reason
+display_embedding_cells.tsv.gz	display_embedding_cells.tsv.gz	exact			Cells drawn in 1C (coordinates and color group); compared after decompression
+sc_sic_share.tsv	sc_sic_share.tsv	exact			SC-SIC share printed over each 1C UMAP
+serotonin_codetection.tsv	serotonin_codetection.tsv	exact			Table drawn in 1D
+serotonin_gene_count.tsv	serotonin_gene_count.tsv	exact			Table drawn in 1D (its last column)
+sc_islet_above_cutoff.tsv	sc_islet_above_cutoff.tsv	exact			Shares above the cutoff printed at the right of 1E

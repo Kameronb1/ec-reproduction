@@ -1,0 +1,109 @@
+level	pop_id	population	neuronal	source	donor	nuclei	lib	g	genes	median_level
+population	splatter_class_gaba	GABA neurons	TRUE	Splatter supercluster, all dissections	H18.30.001	94	1591426	G1	28	1.52862221946077
+population	splatter_class_gaba	GABA neurons	TRUE	Splatter supercluster, all dissections	H18.30.001	94	1591426	G2	34	4.51824855664358
+population	splatter_class_gaba	GABA neurons	TRUE	Splatter supercluster, all dissections	H18.30.001	94	1591426	G3	84	5.32026187868618
+population	splatter_class_gaba	GABA neurons	TRUE	Splatter supercluster, all dissections	H18.30.002	30655	872822897	G1	28	1.16836082245557
+population	splatter_class_gaba	GABA neurons	TRUE	Splatter supercluster, all dissections	H18.30.002	30655	872822897	G2	34	5.34005329838699
+population	splatter_class_gaba	GABA neurons	TRUE	Splatter supercluster, all dissections	H18.30.002	30655	872822897	G3	84	5.44121498772305
+population	splatter_class_gaba	GABA neurons	TRUE	Splatter supercluster, all dissections	H19.30.001	41297	639456967	G1	28	1.35477434963565
+population	splatter_class_gaba	GABA neurons	TRUE	Splatter supercluster, all dissections	H19.30.001	41297	639456967	G2	34	5.60995559126785
+population	splatter_class_gaba	GABA neurons	TRUE	Splatter supercluster, all dissections	H19.30.001	41297	639456967	G3	84	5.30183672123892
+population	splatter_class_gaba	GABA neurons	TRUE	Splatter supercluster, all dissections	H19.30.002	26247	432100013	G1	28	1.02609263549032
+population	splatter_class_gaba	GABA neurons	TRUE	Splatter supercluster, all dissections	H19.30.002	26247	432100013	G2	34	5.07543983357026
+population	splatter_class_gaba	GABA neurons	TRUE	Splatter supercluster, all dissections	H19.30.002	26247	432100013	G3	84	5.1184212266544
+population	splatter_class_glutamate	Glutamate neurons	TRUE	Splatter supercluster, all dissections	H18.30.002	32252	868086379	G1	28	1.66790113328627
+population	splatter_class_glutamate	Glutamate neurons	TRUE	Splatter supercluster, all dissections	H18.30.002	32252	868086379	G2	34	5.39068471718271
+population	splatter_class_glutamate	Glutamate neurons	TRUE	Splatter supercluster, all dissections	H18.30.002	32252	868086379	G3	84	5.47057049677593
+population	splatter_class_glutamate	Glutamate neurons	TRUE	Splatter supercluster, all dissections	H19.30.001	42256	786819890	G1	28	1.79998416252003
+population	splatter_class_glutamate	Glutamate neurons	TRUE	Splatter supercluster, all dissections	H19.30.001	42256	786819890	G2	34	5.4130713069316
+population	splatter_class_glutamate	Glutamate neurons	TRUE	Splatter supercluster, all dissections	H19.30.001	42256	786819890	G3	84	5.62278287574829
+population	splatter_class_glutamate	Glutamate neurons	TRUE	Splatter supercluster, all dissections	H19.30.002	25263	469307785	G1	28	1.60089787259648
+population	splatter_class_glutamate	Glutamate neurons	TRUE	Splatter supercluster, all dissections	H19.30.002	25263	469307785	G2	34	4.99300885494105
+population	splatter_class_glutamate	Glutamate neurons	TRUE	Splatter supercluster, all dissections	H19.30.002	25263	469307785	G3	84	5.24194159748185
+population	splatter_class_acetylcholine	Acetylcholine neurons	TRUE	Splatter supercluster, all dissections	H18.30.002	942	36777465	G1	28	0.600628428711574
+population	splatter_class_acetylcholine	Acetylcholine neurons	TRUE	Splatter supercluster, all dissections	H18.30.002	942	36777465	G2	34	5.12695375130937
+population	splatter_class_acetylcholine	Acetylcholine neurons	TRUE	Splatter supercluster, all dissections	H18.30.002	942	36777465	G3	84	5.50079145748807
+population	splatter_class_acetylcholine	Acetylcholine neurons	TRUE	Splatter supercluster, all dissections	H19.30.001	695	17810636	G1	28	0.619196081099838
+population	splatter_class_acetylcholine	Acetylcholine neurons	TRUE	Splatter supercluster, all dissections	H19.30.001	695	17810636	G2	34	5.24554212849784
+population	splatter_class_acetylcholine	Acetylcholine neurons	TRUE	Splatter supercluster, all dissections	H19.30.001	695	17810636	G3	84	5.36510270395841
+population	splatter_class_acetylcholine	Acetylcholine neurons	TRUE	Splatter supercluster, all dissections	H19.30.002	1130	18766432	G1	28	0.590709664509762
+population	splatter_class_acetylcholine	Acetylcholine neurons	TRUE	Splatter supercluster, all dissections	H19.30.002	1130	18766432	G2	34	5.28906112495439
+population	splatter_class_acetylcholine	Acetylcholine neurons	TRUE	Splatter supercluster, all dissections	H19.30.002	1130	18766432	G3	84	5.28599404575326
+population	splatter_class_glycine	Glycine neurons	TRUE	Splatter supercluster, all dissections	H18.30.002	9374	179806152	G1	28	1.09532199024649
+population	splatter_class_glycine	Glycine neurons	TRUE	Splatter supercluster, all dissections	H18.30.002	9374	179806152	G2	34	5.38271465970846
+population	splatter_class_glycine	Glycine neurons	TRUE	Splatter supercluster, all dissections	H18.30.002	9374	179806152	G3	84	5.48963268487731
+population	splatter_class_glycine	Glycine neurons	TRUE	Splatter supercluster, all dissections	H19.30.001	3611	47798590	G1	28	1.35645446517871
+population	splatter_class_glycine	Glycine neurons	TRUE	Splatter supercluster, all dissections	H19.30.001	3611	47798590	G2	34	5.39749372366242
+population	splatter_class_glycine	Glycine neurons	TRUE	Splatter supercluster, all dissections	H19.30.001	3611	47798590	G3	84	5.38060779942459
+population	splatter_class_glycine	Glycine neurons	TRUE	Splatter supercluster, all dissections	H19.30.002	1708	12869553	G1	28	1.08836914700471
+population	splatter_class_glycine	Glycine neurons	TRUE	Splatter supercluster, all dissections	H19.30.002	1708	12869553	G2	34	4.85827931208323
+population	splatter_class_glycine	Glycine neurons	TRUE	Splatter supercluster, all dissections	H19.30.002	1708	12869553	G3	84	4.87837972069541
+population	splatter_class_gaba_glut	GABA and glutamate neurons	TRUE	Splatter supercluster, all dissections	H18.30.001	108	3141263	G1	28	0.398726090475588
+population	splatter_class_gaba_glut	GABA and glutamate neurons	TRUE	Splatter supercluster, all dissections	H18.30.001	108	3141263	G2	34	5.20496137313731
+population	splatter_class_gaba_glut	GABA and glutamate neurons	TRUE	Splatter supercluster, all dissections	H18.30.001	108	3141263	G3	84	3.69254528947747
+population	splatter_class_gaba_glut	GABA and glutamate neurons	TRUE	Splatter supercluster, all dissections	H18.30.002	18815	498477872	G1	28	1.19964327738535
+population	splatter_class_gaba_glut	GABA and glutamate neurons	TRUE	Splatter supercluster, all dissections	H18.30.002	18815	498477872	G2	34	5.22999500832173
+population	splatter_class_gaba_glut	GABA and glutamate neurons	TRUE	Splatter supercluster, all dissections	H18.30.002	18815	498477872	G3	84	5.19895259179528
+population	splatter_class_gaba_glut	GABA and glutamate neurons	TRUE	Splatter supercluster, all dissections	H19.30.001	16608	325393497	G1	28	1.52246617413063
+population	splatter_class_gaba_glut	GABA and glutamate neurons	TRUE	Splatter supercluster, all dissections	H19.30.001	16608	325393497	G2	34	5.17733109726823
+population	splatter_class_gaba_glut	GABA and glutamate neurons	TRUE	Splatter supercluster, all dissections	H19.30.001	16608	325393497	G3	84	5.41594181338697
+population	splatter_class_gaba_glut	GABA and glutamate neurons	TRUE	Splatter supercluster, all dissections	H19.30.002	18366	167224507	G1	28	1.28882267860065
+population	splatter_class_gaba_glut	GABA and glutamate neurons	TRUE	Splatter supercluster, all dissections	H19.30.002	18366	167224507	G2	34	4.96942524815057
+population	splatter_class_gaba_glut	GABA and glutamate neurons	TRUE	Splatter supercluster, all dissections	H19.30.002	18366	167224507	G3	84	5.01052757976585
+population	splatter_class_histamine	Histamine neurons	TRUE	Splatter supercluster, all dissections	H18.30.002	4858	178405917	G1	28	0.687611850298167
+population	splatter_class_histamine	Histamine neurons	TRUE	Splatter supercluster, all dissections	H18.30.002	4858	178405917	G2	34	4.66368480220745
+population	splatter_class_histamine	Histamine neurons	TRUE	Splatter supercluster, all dissections	H18.30.002	4858	178405917	G3	84	5.66038494100907
+population	splatter_class_histamine	Histamine neurons	TRUE	Splatter supercluster, all dissections	H19.30.001	7762	159185339	G1	28	1.19949028829877
+population	splatter_class_histamine	Histamine neurons	TRUE	Splatter supercluster, all dissections	H19.30.001	7762	159185339	G2	34	5.01207560994198
+population	splatter_class_histamine	Histamine neurons	TRUE	Splatter supercluster, all dissections	H19.30.001	7762	159185339	G3	84	5.74279149997346
+population	splatter_class_histamine	Histamine neurons	TRUE	Splatter supercluster, all dissections	H19.30.002	7455	212599129	G1	28	1.03329282421921
+population	splatter_class_histamine	Histamine neurons	TRUE	Splatter supercluster, all dissections	H19.30.002	7455	212599129	G2	34	5.31944715367342
+population	splatter_class_histamine	Histamine neurons	TRUE	Splatter supercluster, all dissections	H19.30.002	7455	212599129	G3	84	5.39400254788801
+population	splatter_class_dopamine	Dopamine neurons	TRUE	Splatter supercluster, all dissections	H18.30.002	286	12252874	G1	28	0.818494587082185
+population	splatter_class_dopamine	Dopamine neurons	TRUE	Splatter supercluster, all dissections	H18.30.002	286	12252874	G2	34	5.29934874372052
+population	splatter_class_dopamine	Dopamine neurons	TRUE	Splatter supercluster, all dissections	H18.30.002	286	12252874	G3	84	4.97874150162965
+population	splatter_class_dopamine	Dopamine neurons	TRUE	Splatter supercluster, all dissections	H19.30.001	425	11027326	G1	28	1.04991545783419
+population	splatter_class_dopamine	Dopamine neurons	TRUE	Splatter supercluster, all dissections	H19.30.001	425	11027326	G2	34	5.35889149575658
+population	splatter_class_dopamine	Dopamine neurons	TRUE	Splatter supercluster, all dissections	H19.30.001	425	11027326	G3	84	5.1385923219324
+population	splatter_class_dopamine	Dopamine neurons	TRUE	Splatter supercluster, all dissections	H19.30.002	287	8386867	G1	28	0.928807865172201
+population	splatter_class_dopamine	Dopamine neurons	TRUE	Splatter supercluster, all dissections	H19.30.002	287	8386867	G2	34	5.52699834553243
+population	splatter_class_dopamine	Dopamine neurons	TRUE	Splatter supercluster, all dissections	H19.30.002	287	8386867	G3	84	4.85298663129683
+population	splatter_class_serotonin	Serotonin neurons	TRUE	Splatter supercluster, all dissections	H18.30.002	911	39242607	G1	28	0.704789774799456
+population	splatter_class_serotonin	Serotonin neurons	TRUE	Splatter supercluster, all dissections	H18.30.002	911	39242607	G2	34	5.81875695236415
+population	splatter_class_serotonin	Serotonin neurons	TRUE	Splatter supercluster, all dissections	H18.30.002	911	39242607	G3	84	5.45696601068008
+population	splatter_class_serotonin	Serotonin neurons	TRUE	Splatter supercluster, all dissections	H19.30.001	115	2334585	G1	28	1.04246884142568
+population	splatter_class_serotonin	Serotonin neurons	TRUE	Splatter supercluster, all dissections	H19.30.001	115	2334585	G2	34	5.52825275090985
+population	splatter_class_serotonin	Serotonin neurons	TRUE	Splatter supercluster, all dissections	H19.30.001	115	2334585	G3	84	5.20192682855191
+population	splatter_class_serotonin	Serotonin neurons	TRUE	Splatter supercluster, all dissections	H19.30.002	290	7730428	G1	28	0.774208563391111
+population	splatter_class_serotonin	Serotonin neurons	TRUE	Splatter supercluster, all dissections	H19.30.002	290	7730428	G2	34	5.65205884249835
+population	splatter_class_serotonin	Serotonin neurons	TRUE	Splatter supercluster, all dissections	H19.30.002	290	7730428	G3	84	4.9436097289739
+population	pagdr_supercluster_Astrocyte	Astrocytes	FALSE	PAG-DR dissection	H18.30.002	473	2272907	G1	28	0.718356607887039
+population	pagdr_supercluster_Astrocyte	Astrocytes	FALSE	PAG-DR dissection	H18.30.002	473	2272907	G2	34	3.52991949153888
+population	pagdr_supercluster_Astrocyte	Astrocytes	FALSE	PAG-DR dissection	H18.30.002	473	2272907	G3	84	3.47385080929947
+population	pagdr_supercluster_Astrocyte	Astrocytes	FALSE	PAG-DR dissection	H19.30.002	196	483982	G1	28	0
+population	pagdr_supercluster_Astrocyte	Astrocytes	FALSE	PAG-DR dissection	H19.30.002	196	483982	G2	34	3.74385478816892
+population	pagdr_supercluster_Astrocyte	Astrocytes	FALSE	PAG-DR dissection	H19.30.002	196	483982	G3	84	3.50219853811949
+population	pagdr_supercluster_Ependymal	Ependymal cells	FALSE	PAG-DR dissection	H18.30.002	74	454885	G1	28	0
+population	pagdr_supercluster_Ependymal	Ependymal cells	FALSE	PAG-DR dissection	H18.30.002	74	454885	G2	34	2.92506392244665
+population	pagdr_supercluster_Ependymal	Ependymal cells	FALSE	PAG-DR dissection	H18.30.002	74	454885	G3	84	3.93071497799357
+population	pagdr_supercluster_Ependymal	Ependymal cells	FALSE	PAG-DR dissection	H19.30.002	33	145641	G1	28	0
+population	pagdr_supercluster_Ependymal	Ependymal cells	FALSE	PAG-DR dissection	H19.30.002	33	145641	G2	34	1.48783328634238
+population	pagdr_supercluster_Ependymal	Ependymal cells	FALSE	PAG-DR dissection	H19.30.002	33	145641	G3	84	3.88092025349727
+population	pagdr_supercluster_Midbrain-derived inhibitory	Midbrain-derived inhibitory neurons	TRUE	PAG-DR dissection	H18.30.002	630	10372659	G1	28	0.362455514483532
+population	pagdr_supercluster_Midbrain-derived inhibitory	Midbrain-derived inhibitory neurons	TRUE	PAG-DR dissection	H18.30.002	630	10372659	G2	34	4.38005190929963
+population	pagdr_supercluster_Midbrain-derived inhibitory	Midbrain-derived inhibitory neurons	TRUE	PAG-DR dissection	H18.30.002	630	10372659	G3	84	4.17486783654037
+population	pagdr_supercluster_Midbrain-derived inhibitory	Midbrain-derived inhibitory neurons	TRUE	PAG-DR dissection	H19.30.002	2020	11625829	G1	28	0.598031864686527
+population	pagdr_supercluster_Midbrain-derived inhibitory	Midbrain-derived inhibitory neurons	TRUE	PAG-DR dissection	H19.30.002	2020	11625829	G2	34	4.45276464888319
+population	pagdr_supercluster_Midbrain-derived inhibitory	Midbrain-derived inhibitory neurons	TRUE	PAG-DR dissection	H19.30.002	2020	11625829	G3	84	4.00996928753822
+population	pagdr_supercluster_Oligodendrocyte precursor	Oligodendrocyte precursors	FALSE	PAG-DR dissection	H18.30.002	323	2375992	G1	28	0.506781506760979
+population	pagdr_supercluster_Oligodendrocyte precursor	Oligodendrocyte precursors	FALSE	PAG-DR dissection	H18.30.002	323	2375992	G2	34	4.15302084288259
+population	pagdr_supercluster_Oligodendrocyte precursor	Oligodendrocyte precursors	FALSE	PAG-DR dissection	H18.30.002	323	2375992	G3	84	4.04885100224189
+population	pagdr_supercluster_Oligodendrocyte precursor	Oligodendrocyte precursors	FALSE	PAG-DR dissection	H19.30.002	58	155436	G1	28	0
+population	pagdr_supercluster_Oligodendrocyte precursor	Oligodendrocyte precursors	FALSE	PAG-DR dissection	H19.30.002	58	155436	G2	34	3.79358714090011
+population	pagdr_supercluster_Oligodendrocyte precursor	Oligodendrocyte precursors	FALSE	PAG-DR dissection	H19.30.002	58	155436	G3	84	4.06851695898291
+population	pagdr_supercluster_Oligodendrocyte	Oligodendrocytes	FALSE	PAG-DR dissection	H18.30.002	1575	9347705	G1	28	0.457733203240118
+population	pagdr_supercluster_Oligodendrocyte	Oligodendrocytes	FALSE	PAG-DR dissection	H18.30.002	1575	9347705	G2	34	2.22897255205134
+population	pagdr_supercluster_Oligodendrocyte	Oligodendrocytes	FALSE	PAG-DR dissection	H18.30.002	1575	9347705	G3	84	2.22972341952859
+population	pagdr_supercluster_Oligodendrocyte	Oligodendrocytes	FALSE	PAG-DR dissection	H19.30.002	307	835092	G1	28	0
+population	pagdr_supercluster_Oligodendrocyte	Oligodendrocytes	FALSE	PAG-DR dissection	H19.30.002	307	835092	G2	34	2.19925413738199
+population	pagdr_supercluster_Oligodendrocyte	Oligodendrocytes	FALSE	PAG-DR dissection	H19.30.002	307	835092	G3	84	2.19925413738199

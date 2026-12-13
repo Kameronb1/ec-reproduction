@@ -1,0 +1,34 @@
+sample_id	pop	study	unit	n_cells	nuclei	used_to_define	g	genes	median_level
+Siletti2023|H19.30.001|Brain GABA neurons, thalamus	Brain GABA neurons, thalamus	Siletti2023	H19.30.001	1812	TRUE	FALSE	G1	28	1.10633633139632
+Siletti2023|H19.30.001|Brain GABA neurons, thalamus	Brain GABA neurons, thalamus	Siletti2023	H19.30.001	1812	TRUE	FALSE	G2	34	4.69687784531027
+Siletti2023|H19.30.001|Brain GABA neurons, thalamus	Brain GABA neurons, thalamus	Siletti2023	H19.30.001	1812	TRUE	FALSE	G3	84	4.90280493261214
+Siletti2023|H19.30.002|Brain GABA neurons, thalamus	Brain GABA neurons, thalamus	Siletti2023	H19.30.002	473	TRUE	FALSE	G1	28	0.886061565735757
+Siletti2023|H19.30.002|Brain GABA neurons, thalamus	Brain GABA neurons, thalamus	Siletti2023	H19.30.002	473	TRUE	FALSE	G2	34	4.70121331178365
+Siletti2023|H19.30.002|Brain GABA neurons, thalamus	Brain GABA neurons, thalamus	Siletti2023	H19.30.002	473	TRUE	FALSE	G3	84	4.96799866584933
+Siletti2023|H18.30.002|Brain GABA neurons, thalamus	Brain GABA neurons, thalamus	Siletti2023	H18.30.002	468	TRUE	FALSE	G1	28	0.842344200630992
+Siletti2023|H18.30.002|Brain GABA neurons, thalamus	Brain GABA neurons, thalamus	Siletti2023	H18.30.002	468	TRUE	FALSE	G2	34	4.76367728746599
+Siletti2023|H18.30.002|Brain GABA neurons, thalamus	Brain GABA neurons, thalamus	Siletti2023	H18.30.002	468	TRUE	FALSE	G3	84	4.53916451352748
+Siletti2023|H18.30.002|Brain serotonin neurons	Brain serotonin neurons	Siletti2023	H18.30.002	911	TRUE	FALSE	G1	28	0.704789774799456
+Siletti2023|H18.30.002|Brain serotonin neurons	Brain serotonin neurons	Siletti2023	H18.30.002	911	TRUE	FALSE	G2	34	5.81875695236415
+Siletti2023|H18.30.002|Brain serotonin neurons	Brain serotonin neurons	Siletti2023	H18.30.002	911	TRUE	FALSE	G3	84	5.45696601068008
+Siletti2023|H19.30.002|Brain serotonin neurons	Brain serotonin neurons	Siletti2023	H19.30.002	290	TRUE	FALSE	G1	28	0.774208563391111
+Siletti2023|H19.30.002|Brain serotonin neurons	Brain serotonin neurons	Siletti2023	H19.30.002	290	TRUE	FALSE	G2	34	5.65205884249835
+Siletti2023|H19.30.002|Brain serotonin neurons	Brain serotonin neurons	Siletti2023	H19.30.002	290	TRUE	FALSE	G3	84	4.9436097289739
+Siletti2023|H19.30.001|Brain serotonin neurons	Brain serotonin neurons	Siletti2023	H19.30.001	115	TRUE	FALSE	G1	28	1.04246884142568
+Siletti2023|H19.30.001|Brain serotonin neurons	Brain serotonin neurons	Siletti2023	H19.30.001	115	TRUE	FALSE	G2	34	5.52825275090985
+Siletti2023|H19.30.001|Brain serotonin neurons	Brain serotonin neurons	Siletti2023	H19.30.001	115	TRUE	FALSE	G3	84	5.20192682855191
+Siletti2023|H19.30.002|Brain dopamine neurons	Brain dopamine neurons	Siletti2023	H19.30.002	287	TRUE	FALSE	G1	28	0.928807865172201
+Siletti2023|H19.30.002|Brain dopamine neurons	Brain dopamine neurons	Siletti2023	H19.30.002	287	TRUE	FALSE	G2	34	5.52699834553243
+Siletti2023|H19.30.002|Brain dopamine neurons	Brain dopamine neurons	Siletti2023	H19.30.002	287	TRUE	FALSE	G3	84	4.85298663129683
+Siletti2023|H19.30.001|Brain dopamine neurons	Brain dopamine neurons	Siletti2023	H19.30.001	425	TRUE	FALSE	G1	28	1.04991545783419
+Siletti2023|H19.30.001|Brain dopamine neurons	Brain dopamine neurons	Siletti2023	H19.30.001	425	TRUE	FALSE	G2	34	5.35889149575658
+Siletti2023|H19.30.001|Brain dopamine neurons	Brain dopamine neurons	Siletti2023	H19.30.001	425	TRUE	FALSE	G3	84	5.1385923219324
+Siletti2023|H18.30.002|Brain dopamine neurons	Brain dopamine neurons	Siletti2023	H18.30.002	286	TRUE	FALSE	G1	28	0.818494587082185
+Siletti2023|H18.30.002|Brain dopamine neurons	Brain dopamine neurons	Siletti2023	H18.30.002	286	TRUE	FALSE	G2	34	5.29934874372052
+Siletti2023|H18.30.002|Brain dopamine neurons	Brain dopamine neurons	Siletti2023	H18.30.002	286	TRUE	FALSE	G3	84	4.97874150162965
+Siletti2023|H18.30.002|Brain oligodendrocytes	Brain oligodendrocytes	Siletti2023	H18.30.002	1575	TRUE	FALSE	G1	28	0.457733203240118
+Siletti2023|H18.30.002|Brain oligodendrocytes	Brain oligodendrocytes	Siletti2023	H18.30.002	1575	TRUE	FALSE	G2	34	2.22897255205134
+Siletti2023|H18.30.002|Brain oligodendrocytes	Brain oligodendrocytes	Siletti2023	H18.30.002	1575	TRUE	FALSE	G3	84	2.22972341952859
+Siletti2023|H19.30.002|Brain oligodendrocytes	Brain oligodendrocytes	Siletti2023	H19.30.002	307	TRUE	FALSE	G1	28	0
+Siletti2023|H19.30.002|Brain oligodendrocytes	Brain oligodendrocytes	Siletti2023	H19.30.002	307	TRUE	FALSE	G2	34	2.19925413738199
+Siletti2023|H19.30.002|Brain oligodendrocytes	Brain oligodendrocytes	Siletti2023	H19.30.002	307	TRUE	FALSE	G3	84	2.19925413738199
