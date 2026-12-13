@@ -190,4 +190,4 @@ The gene groups (Figure 2D) are G1, EC genes low in SC-SICs; G2, shared EC genes
 
 Code: MIT license (`LICENSE`). Deposited data: CC BY 4.0. The deposited data derive from the public studies listed in `upstream/SOURCES.tsv`; cite them as listed there. MSigDB gene sets are CC BY 4.0; cite MSigDB and, for any C8 cell-type set, its source study (`upstream/msigdb_c8/`). The two preprint gene lists are not part of the deposit; cite the preprints as listed in `upstream/SOURCES.tsv`.
 
-To cite this code, use `CITATION.cff` (the "Cite this repository" button on GitHub). To cite the input data, use the Zenodo DOI given above. The reference of the paper will be added here when it is published.
+To cite this code, use `CITATION.cff` (the "Cite this repository" button on GitHub) or its Zenodo DOI, [10.5281/zenodo.25147027](https://doi.org/10.5281/zenodo.25147027), which always points to the latest release. To cite the input data, use the Zenodo DOI given above. The reference of the paper will be added here when it is published.
