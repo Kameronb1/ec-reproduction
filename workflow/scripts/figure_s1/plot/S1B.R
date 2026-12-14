@@ -22,7 +22,7 @@ mm <- read_table("C_marker_detection.tsv")
 GENES_B <- c("TPH1", "SLC18A1", "FEV", "LMX1A")
 FILL_LIM <- c(3, 8); RAMP <- grDevices::colorRampPalette(c("#FEE5D9", "#FB6A4A", "#99000D"))(240)
 fill_of <- function(v) RAMP[pmax(1, pmin(240, 1 + round(239 * (pmin(pmax(v, FILL_LIM[1]), FILL_LIM[2]) - FILL_LIM[1]) / diff(FILL_LIM))))]
-DOT_MAX <- .085                                            # diameter (in) of a dot for 100% of cells with a read
+DOT_MAX <- .085                                            # diameter (in) of a dot for 100% of cells with at least one count
 
 PITCH_B <- .11; TITLE_H <- .15
 draw_B <- function(x0, y0, w) {
@@ -73,14 +73,14 @@ draw_B <- function(x0, y0, w) {
   key_row(list(k_multi("EC, published label", c(EC_GUT, EC_HIO)), k_square("Other terminal EEC", OTHER_EEC),
                k_square("Unresolved EEC", UNRES)), x0, yk, width = w)
   yk2 <- yk + 1.6 * LINE
-  t1 <- "Cells with a read:"; t2 <- "Mean log expression among them:"; labs <- c("25%", "50%", "100%"); sz <- c(.25, .5, 1)
-  tot <- str_w(t1) + .06 + sum(vapply(labs, str_w, 0) + .17) + .2 + str_w(t2) + .06 + str_w("3") + .04 + .45 + .04 + str_w("8+")
+  t1 <- "Cells with \u22651 count:"; t2 <- "Mean log expression among them:"; labs <- c("25%", "50%", "100%"); sz <- c(.25, .5, 1)
+  tot <- str_w(t1) + .06 + sum(vapply(labs, str_w, 0) + .17) + .15 + str_w(t2) + .06 + str_w("3") + .04 + .45 + .04 + str_w("8+")
   x <- x0 + (w - tot) / 2
   txt(t1, x, yk2, just = c("left", "centre")); x <- x + str_w(t1) + .06
   for (i in 1:3) { grid.points(unit(x + .05, "in"), unit(H - yk2, "in"), pch = 21, size = unit(DOT_MAX * sqrt(sz[i]), "in"),
                                gp = gpar(col = "black", fill = "#333333", lwd = .3))
     txt(labs[i], x + .12, yk2, just = c("left", "centre")); x <- x + str_w(labs[i]) + .17 }
-  x <- x + .2; txt(t2, x, yk2, just = c("left", "centre")); x <- x + str_w(t2) + .06
+  x <- x + .15; txt(t2, x, yk2, just = c("left", "centre")); x <- x + str_w(t2) + .06
   txt("3", x, yk2, just = c("left", "centre")); x <- x + str_w("3") + .04
   grid.raster(matrix(RAMP, nrow = 1), x = unit(x, "in"), y = unit(H - yk2, "in"), width = unit(.45, "in"), height = unit(.08, "in"),
               just = c("left", "centre"), interpolate = FALSE)

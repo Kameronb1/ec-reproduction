@@ -56,7 +56,7 @@ PLOT_NEEDS = {
 }
 # Figures whose analysis reads the results of another figure: the classifier constants and scores of Figure S1 (1E and
 # the four-marker calls of Figure 4), the gene groups of Figure 2D (Figures 3, 5, S2 and S4), the brain rows and
-# sample medians of Figure 3A (S4B) and the sample rows of Figure 4 (S6A). Those rules are loaded too (with what they
+# sample medians of Figure 3A (S4B) and the sample rows of Figure 4 (S6B). Those rules are loaded too (with what they
 # need), but not targeted.
 RULE_NEEDS = {
     "figure1": ["figure_s1"],

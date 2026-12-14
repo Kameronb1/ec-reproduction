@@ -1,4 +1,4 @@
-# Supplementary Figure S6A: the 26 measured Reactome cholesterol biosynthesis genes in each graft comparison and over
+# Supplementary Figure S6B: the 26 measured Reactome cholesterol biosynthesis genes in each graft comparison and over
 # in vitro culture time alone, per gene and as the median over the genes, for SC-SIC, SC-beta and SC-alpha.
 #
 # Levels as in levels.R: per sample x population profile (>= 20 cells) of raw UMI sums from published labels,
@@ -128,7 +128,7 @@ EF <- do.call(rbind, lapply(ALL, function(id) do.call(rbind, lapply(DRAWN, funct
 stopifnot(nrow(EF) == length(ALL) * 3L * 26L)
 MED <- aggregate(change ~ comparison + population, EF, median)
 
-# ---- S6A tables ----
+# ---- S6B tables ----
 EF$dot <- EF$ref_n * EF$test_n >= 2 & abs(EF$change) >= 0.5 & ((EF$pair_min > 0 & EF$change > 0) | (EF$pair_max < 0 & EF$change < 0))
 EF$group <- ifelse(EF$comparison %in% GRAFT, "graft", "in_vitro")
 GO <- names(sort(tapply(EF$change[EF$group == "graft"], EF$gene[EF$group == "graft"], mean), decreasing = TRUE))

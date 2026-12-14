@@ -11,7 +11,7 @@ SC_alpha. Readouts, knockout minus wild type: pseudobulk log2 (equal depth by bi
 depth-stratified per-cell detection, as in 5D and 5E. Null: 500 random sets drawn gene by gene from the same expression bin (20
 quantile bins of the population's pooled pseudobulk level plus a zero bin), excluding the set's genes and every set named in 5D and 5E
 gene (G1, G2, G3, beta and alpha identity). Primary test (fixed before any result): pooled set, SC_EC, pseudobulk, predicted
-lower in the knockout (CDX2(+) activates its targets); one-sided share of random sets at or below. Everything else is
+lower in the knockout (CDX2(+) targets correlate positively with CDX2); one-sided share of random sets at or below. Everything else is
 descriptive. Measurable target: detected (>= 1 UMI) in at least 5% of SC_EC nuclei (both genotypes pooled).
 Targets named by an older symbol (the Hickey 2023 and Egozi 2021 networks; FAM49B is CYRIB in the knockout matrix) are
 read under their current symbol from target_symbol_updates.tsv (43 of its 299 names occur in these regulons; each row's

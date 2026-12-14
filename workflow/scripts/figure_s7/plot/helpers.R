@@ -301,8 +301,8 @@ render_s7 <- function(only) {
     keyrow(list(list(type = "pt", label = "targets higher in SC-SICs", fill = DOTCOL[["pass_ec"]]),
                 list(type = "pt", label = "targets lower in SC-SICs", fill = DOTCOL[["pass_beta"]]),
                 list(type = "pt", label = "not reproducible", fill = DOTCOL[["fail"]])), KCX, k1, gap = .22, head = "Reproducible in SC-islets and intestine:")
-    keyrow(list(list(type = "tick", label = "Regulator median", lwd = .5), list(type = "txt", label = "(+) activated targets"),
-                list(type = "txt", label = "(−) repressed targets")), KCX, k1 + .15, gap = .30)
+    keyrow(list(list(type = "tick", label = "Regulator median", lwd = .5), list(type = "txt", label = "(+) positively correlated targets"),
+                list(type = "txt", label = "(−) negatively correlated targets")), KCX, k1 + .15, gap = .30)
   }
   POS$A <- k1 + .15 + .08
   # B (left) and C (right), tops aligned

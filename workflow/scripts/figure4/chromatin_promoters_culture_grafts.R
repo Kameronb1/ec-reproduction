@@ -1,4 +1,4 @@
-# Figure 4C, 4D and Supplementary Figure S6C: chromatin accessibility of the three gene groups (G1 = EC genes low in
+# Figure 4C, 4D and Supplementary Figure S6D: chromatin accessibility of the three gene groups (G1 = EC genes low in
 # SC-SICs, G2 = shared EC genes, G3 = SC-SIC-specific program) in Augsornworawat 2023 (GSE199636) single-nucleus ATAC
 # data.
 #
@@ -6,8 +6,8 @@
 #       promoter level minus the median of every gene with a promoter peak, in the same sample; each cell type thinned to
 #       its own shallowest week. A second table keeps every group gene's own value (its level minus the same all-genes
 #       median). Then months 6 and 12 and the median of the three grafts on the same scale (out_culture_ext, drawn).
-#   4D, S6C  grafts: graft EC (txp_1-3) minus in vitro EC at week 2, for distal elements (4D; peaks within 50 kb of a TSS
-#       of the gene that lie in no annotated promoter) and for promoters (S6C), each group's median gene minus the
+#   4D, S6D  grafts: graft EC (txp_1-3) minus in vitro EC at week 2, for distal elements (4D; peaks within 50 kb of a TSS
+#       of the gene that lie in no annotated promoter) and for promoters (S6D), each group's median gene minus the
 #       all-genes median, against 10,000 random gene sets matched on the in vitro level; and whether the promoter and
 #       distal calls agree. The in vitro side is the three week-2 samples Figure 4 compares the same grafts with
 #       (sc_islet_1, sc_islet_2, s6_week2; graft labels): the graft and the three samples are thinned to their smallest
@@ -22,7 +22,7 @@
 #   pbgroups its pseudobulk columns (sample_label_groups.tsv)
 # Outputs: out_culture (4C weeks 2-4), out_culture_genes (4C weeks 2-4, per gene), out_culture_ext and
 #   out_culture_ext_genes (4C as drawn: weeks 2-4, months 6 and 12, graft median), out_graft (SC-SIC),
-#   out_graft_pop (4D, S6C: SC-SIC, SC-beta, SC-alpha), out_agreement
+#   out_graft_pop (4D, S6D: SC-SIC, SC-beta, SC-alpha), out_agreement
 args <- commandArgs(trailingOnly = TRUE); a <- setNames(sub("^[^=]*=", "", args), sub("=.*", "", args))
 suppressPackageStartupMessages({library(digest); library(Matrix); library(GenomicRanges); library(data.table)})
 PROM <- 2000L; DIST <- 50000L; SEED <- 20260929L; NPERM <- 10000L
@@ -104,7 +104,7 @@ eg <- rbind(eg, gm, fill = TRUE); eg[, drawn := !sample %in% TXP]
 en <- rbind(en, en[sample %in% TXP, .(sample = "graft_median", rel = median(rel)), by = .(population, gene, g)], fill = TRUE); en[, drawn := !sample %in% TXP]
 wt(eg, a[["out_culture_ext"]]); fwrite(en, a[["out_culture_ext_genes"]], sep = "\t", na = "NA")
 
-# ---- 4D, S6C: grafts, promoter and distal, relative to the typical gene, with the matched random-gene-set null --------------
+# ---- 4D, S6D: grafts, promoter and distal, relative to the typical gene, with the matched random-gene-set null --------------
 BASE <- c("sc_islet_1", "sc_islet_2", "s6_week2"); GRAFTS <- c("txp_1", "txp_2", "txp_3")
 # the same comparison within each cell type (graft labels "EC", "Beta", "Alpha"); SC-SIC's seed keys have no prefix,
 # SC-beta's and SC-alpha's start with their label

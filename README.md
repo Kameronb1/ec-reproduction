@@ -11,7 +11,7 @@ This repository recreates the figure panels of the paper, main and supplementary
 3. The plot script draws the panel from those checked tables.
 4. The drawn image is compared with the published panel.
 
-It covers 43 panels and 6 keys that some panels share, 49 images in all: Figures 1C to 1E, 2A to 2E, 3A to 3D, 4A to 4D and 5A to 5E, and Supplementary Figures S1 to S8. Figures 1A and 1B are not reproduced. The supplementary tables are not reproduced either. Two checks reported in the Methods have no panel and are reproduced as checked tables (`methods_checks`, see below).
+It covers 43 panels and 6 keys that some panels share, 49 images in all: Figures 1C to 1E, 2A to 2E, 3A to 3D, 4A to 4D and 5A to 5E, and Supplementary Figures S1 to S8. Supplementary Figure S8 appears in the dissertation version of the study and not in the journal article. Figures 1A and 1B are not reproduced. The supplementary tables are not reproduced either. Two checks reported in the Methods have no panel and are reproduced as checked tables (`methods_checks`, see below).
 
 ## The studies
 
@@ -24,9 +24,9 @@ The integrative analysis uses 15 public single-cell studies, with the cell types
 
 The seven pediatric donors of Elmentaite 2020 with Crohn's disease are left out of every analysis, including the fit of the four-marker EC classifier; `shared/gut_reference_roster/gut_reference_roster.json` in the deposit lists them.
 
-A few panels also use other public data: Veres 2019 (SC-islets; Figures S5 and S6A), the adult human brain atlas of Siletti 2023 (serotonin, dopamine and thalamic GABA neurons and oligodendrocytes; Figures 2B, 3A and S4B), two fetal pancreas datasets, Olaniru 2023 and Yu 2021b (Figure S4A), and published gene lists from two preprints, Liu 2025 and Fiancette 2026 (Figure 3D). `upstream/SOURCES.tsv` lists every source with its accession and citation.
+A few panels also use other public data: Veres 2019 (SC-islets; Figures S5 and S6B), the adult human brain atlas of Siletti 2023 (serotonin, dopamine and thalamic GABA neurons and oligodendrocytes; Figures 2B, 3A and S4B), two fetal pancreas datasets, Olaniru 2023 and Yu 2021b (Figure S4A), and published gene lists from two preprints, Liu 2025 and Fiancette 2026 (Figure 3D). `upstream/SOURCES.tsv` lists every source with its accession and citation.
 
-The label-free four-marker EC classifier is fitted inside the workflow (Figure S1). Its fitted constants are a result, not an input, and Figures 1E and S6D use them.
+The label-free four-marker EC classifier is fitted inside the workflow (Figure S1). Its fitted constants are a result, not an input, and Figures 1E and S6A use them.
 
 ## What you need
 
@@ -60,7 +60,7 @@ Snakemake works through these steps:
 
 To build one figure only, run `snakemake --cores 4 --resources heavy_r=1 --config 'figures=["figure3"]' data_dir=...`. Some figures use the results of another figure, and building them alone runs the analysis of that figure too:
 
-- The Figure 1 and Figure 4 analyses use the classifier fitted for Figure S1 (`figure_s1`): Figure 1E draws the classifier scores of the SC-islet cells, and Figure S6D the share of cells at or above its cutoff.
+- The Figure 1 and Figure 4 analyses use the classifier fitted for Figure S1 (`figure_s1`): Figure 1E draws the classifier scores of the SC-islet cells, and Figure S6A the share of cells at or above its cutoff.
 - Figures 3, 5, S2 and S4 use the gene groups of Figure 2D (`figure2`).
 - Figure S4B compares the brain populations with the group medians of Figure 3A (`figure3`).
 - Figure 3C draws the pooled levels of Figure S2 and orders its genes by the Figure 2C fit. Figure S2 uses the color range of Figure 3B.
@@ -98,7 +98,7 @@ Each `<figure>` folder holds one figure:
 | `figure_s3` | S3A, S3B, and the key of each |
 | `figure_s4` | S4A, S4B |
 | `figure_s5` | S5 |
-| `figure_s6` | S6A, S6B, S6C, S6D, and the key of S6B-C |
+| `figure_s6` | S6A, S6B, S6C, S6D, and the key of S6C-D |
 | `figure_s7` | S7A, S7B, S7C, S7D |
 | `figure_s8` | S8A, S8B |
 | `methods_checks` | no panel: the two checks reported in the Methods |

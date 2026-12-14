@@ -1,14 +1,14 @@
-# Supplementary Figure S6D (right, the four markers' expression change) and Figure 4B (gap to primary intestinal EC on
+# Supplementary Figure S6A (right, the four markers' expression change) and Figure 4B (gap to primary intestinal EC on
 # the Figure 2D gene groups), from pseudobulk levels of all cells (no downsampling, "unthinned").
 #
 # Profiles: one per sample x population (SC-SIC, SC-beta, SC-alpha) with >= 20 cells, raw UMI sums from published
 # labels; Augsornworawat 2023 from its own recount (nuclei). Level = log2(1 + CPM) over the gene universe G (genes tested
-# in the donor-level Figure 2C model that are present in every tree and in the intestinal reference); the S6D bars use G
+# in the donor-level Figure 2C model that are present in every tree and in the intestinal reference); the S6A bars use G
 # plus CFAP92. Graft rows (A-HUES8 ... P-TXP) use SoupX-corrected sums for both ends; the three in vitro culture rows use
 # uncorrected sums. B-0-M3's later end (Balboa 2022 3-month grafts) is one pooled profile per population: its three
 # graft samples' sums added (>= 20 cells pooled), SRR13805905 uncorrected (SoupX could not estimate its contamination).
 # Row ends and samples come from the row table of ec_calls.R (a pooled end is its samples joined with "+").
-#   S6D bars (later mean - earlier mean), averaged over the four classifier markers (TPH1, SLC18A1, FEV, LMX1A)
+#   S6A bars (later mean - earlier mean), averaged over the four classifier markers (TPH1, SLC18A1, FEV, LMX1A)
 #   4B      per profile, median over a gene group of (level - primary intestinal EC reference); reference = mean of three
 #           intestinal studies, (mean(Elmentaite 2021, Elmentaite 2020) + Hickey 2023 + Egozi 2021) / 3, pooled EC cells
 #           with published labels; row end = mean over its samples. Drawn: the Figure 2D groups (28/34/84 genes) with
@@ -118,7 +118,7 @@ cl <- function(s, p) paste(s, p, sep = "|")
 chg <- function(T, id, p, genes) { r <- intersect(cl(REF[[id]], p), colnames(T)); t <- intersect(cl(TEST[[id]], p), colnames(T))
   if (!length(r) || !length(t)) return(rep(NA_real_, length(genes))); rowMeans(T[genes, t, drop = FALSE]) - rowMeans(T[genes, r, drop = FALSE]) }
 
-# ---- S6D bars: the four markers' expression change ----
+# ---- S6A bars: the four markers' expression change ----
 MK <- c("TPH1", "SLC18A1", "FEV", "LMX1A")
 CB <- do.call(rbind, lapply(c(GRAFT, CULT), function(id) do.call(rbind, lapply(c("SC_SIC", "SC_BETA"), function(p) {
   data.frame(id = id, population = p, counts = if (soupx(id)) "soupx" else "uncorrected",

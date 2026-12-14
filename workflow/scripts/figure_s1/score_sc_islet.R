@@ -1,4 +1,4 @@
-# Figure S1E (and Figures 1E and S6D through the shared results): the four-marker score and classification of every
+# Figure S1E (and Figures 1E and S6A through the shared results): the four-marker score and classification of every
 # mature endocrine cell of the six SC-islet studies, with the fitted constants of marker_fit.R.
 #
 # What it computes

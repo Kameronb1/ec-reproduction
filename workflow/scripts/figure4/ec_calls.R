@@ -1,4 +1,4 @@
-# Figure 4A (each row's start and end samples) and Supplementary Figure S6D (cells classified as EC by the label-free
+# Figure 4A (each row's start and end samples) and Supplementary Figure S6A (cells classified as EC by the label-free
 # four-marker EC classifier, start and end of each row).
 #
 # Rows compare SC-islets before and after a change: in vitro -> graft (eight rows) or earlier -> later in vitro culture

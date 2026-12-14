@@ -1,8 +1,8 @@
 # Figure 4: SC-islet grafts and extended culture. A, mature endocrine composition of each graft against its in vitro
 # samples; B, gap to primary intestinal EC on the gene groups; C, D, promoter and distal chromatin accessibility of the
 # gene groups. Also made here: the composition table of Supplementary Figure S5, the four-marker tables of Supplementary
-# Figure S6D (cells at or above the four-marker cutoff and the expression change of the four markers) and the chromatin tables
-# of Supplementary Figure S6B-C.
+# Figure S6A (cells at or above the four-marker cutoff and the expression change of the four markers) and the chromatin tables
+# of Supplementary Figure S6C-D.
 # The four-marker constants come from the classifier unit (figure_s1). Rules marked resources heavy_r=1 hold the
 # intestinal reference matrix or a chromatin peak matrix in memory; with --resources heavy_r=1 they run one at a time.
 
@@ -48,7 +48,7 @@ rule figure4_composition:
 
 
 rule figure4_ec_calls:
-    """The row table (start and end samples of each row, read for Figures 4A, 4B and S6) and Figure S6D (four-marker
+    """The row table (start and end samples of each row, read for Figures 4A, 4B and S6) and Figure S6A (four-marker
     scores and calls of every SC-SIC and SC-beta cell, and the share at or above the cutoff per row end)."""
     input:
         ok=FIG4_OK,
@@ -69,7 +69,7 @@ rule figure4_ec_calls:
 
 
 rule figure4_levels:
-    """Figure S6D (the expression change of the four markers) and 4B (gap to primary intestinal EC on the gene groups)."""
+    """Figure S6A (the expression change of the four markers) and 4B (gap to primary intestinal EC on the gene groups)."""
     input:
         ok=FIG4_OK,
         script=script("figure4", "levels.R"),
@@ -97,7 +97,7 @@ rule figure4_levels:
 
 
 rule figure4_chromatin:
-    """Figure 4C (culture days 33, 40 and 47, months 6 and 12, graft pool median), 4D and S6C (graft pools against random
+    """Figure 4C (culture days 33, 40 and 47, months 6 and 12, graft pool median), 4D and S6D (graft pools against random
     gene sets):
     promoter and distal accessibility of the gene groups in Augsornworawat 2023."""
     input:
@@ -126,7 +126,7 @@ rule figure4_chromatin:
 
 
 rule figure4_chromatin_relative:
-    """Figure 4C (Zhu 2023, days 21, 32 and 39) and S6B (Hickey 2023, small intestine and colon): the promoter
+    """Figure 4C (Zhu 2023, days 21, 32 and 39) and S6C (Hickey 2023, small intestine and colon): the promoter
     accessibility of each gene group against the typical gene of the same cell type."""
     input:
         ok=FIG4_OK,

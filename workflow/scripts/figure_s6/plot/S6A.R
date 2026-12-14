@@ -1,7 +1,7 @@
-# Supplementary Figure S6A: the 26 Reactome cholesterol-synthesis genes in 8 grafts and 5 comparisons kept in culture,
-# change from the earlier in vitro samples per cell type (tiles; colors end at +-3 log2; a dot where the mean change is at
-# least 0.5 log2 with the same sign in every earlier and later sample pair), and the median change of each row (bars). Rows
-# are labeled by study and "Line: start -> end", with the samples at each end.
+# Supplementary Figure S6A: for each of the eleven rows, the share of SC-SICs and SC-beta cells with a four-marker score at
+# or above the cutoff, from the start (open circle) to the graft or extended culture (arrowhead), samples weighted equally
+# (left), and the four EC markers' mean expression change (right); label table of study, "Line: start -> end" and samples
+# start -> end. Reads tables of the Figure 4 unit; the drawing code is four_marker.R in this folder.
 
 source(file.path(dirname(PLOT_SCRIPT), "page.R"))
 draw_panel <- function() draw_A()

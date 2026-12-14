@@ -1,8 +1,8 @@
 """Figures 5B and 5C (and the tables behind Figures S7A and S7B): candidate regulators with reproducible regulons.
 
 What it computes. Each network (12 co-expression networks: six SC-islet, Elmentaite 2021 fetal and adult, Hickey 2023,
-Egozi 2021 and two adult-islet networks) predicts regulons: a factor's predicted target set, signed (+) activated or (-)
-repressed. Each regulon is scored (AUCell on its targets) in every dataset; the effect is the mean over samples of
+Egozi 2021 and two adult-islet networks) predicts regulons: a factor's predicted target set, signed (+) positively or (-)
+negatively correlated. Each regulon is scored (AUCell on its targets) in every dataset; the effect is the mean over samples of
 "positive minus control" (SC-SIC minus SC-beta in SC-islet studies, EC minus other enteroendocrine cells in intestinal
 studies, beta minus other endocrine in adult islets). This script applies the selection rule:
   1. SC-islets: SC studies the network was not trained on with >= 10 measured targets and >= 50% of the regulon's

@@ -1,5 +1,5 @@
 # Figure S1B marker dots: for each published label of S1B and each of the four classifier markers
-# (TPH1, SLC18A1, FEV, LMX1A), the cells with at least one raw read of the marker, their share of the
+# (TPH1, SLC18A1, FEV, LMX1A), the cells with at least one raw count of the marker, their share of the
 # cells of the label (dot size) and the mean log1p counts per million of the marker among those cells (dot color).
 #
 # What it computes
@@ -7,9 +7,9 @@
 #   Endocrine_2 of the McCauley 2023 HIO grafts (HIO sample groups pooled). Raw counts of the markers: Elmentaite 2021, Hickey 2023 and
 #   Egozi 2021 from their deposited objects, McCauley 2023 from the GSE214852 export. Log expression is
 #   log1p(count / library total x 1e6) with the Gene Expression library total of each cell (test studies) or
-#   whole-library total (HIO grafts). mean_log_detecting is NA where no cell of the label has a read.
+#   whole-library total (HIO grafts). mean_log_detecting is NA where no cell of the label has a nonzero count.
 #   Controls: per label, the cells and the cells classified as EC equal those of the labels table; the
-#   published labels equal those stored in the objects; per cell, the markers with a read equal the
+#   published labels equal those stored in the objects; per cell, the markers with a nonzero count equal the
 #   markers detected by the four-marker classifier.
 #
 # Inputs : cells (per-cell table from heldout_marker_calls.R), h5ad_<study> for gut_cell_atlas, hickey, egozi,
@@ -78,7 +78,7 @@ CNT[r, ] <- t(as.matrix(cnt[match(GENES, ga), , drop = FALSE]))
 stopifnot(!anyNA(CNT), !anyNA(cells$lib))
 EXP <- log1p(CNT / cells$lib * 1e6)
 EXP[r, ] <- log1p(1e6 * CNT[r, ] / cells$lib[r])
-stopifnot(all(rowSums(CNT > 0) == cells$markers))                # control: markers with a read = markers detected
+stopifnot(all(rowSums(CNT > 0) == cells$markers))                # control: markers with a nonzero count = markers detected
 
 # ---- per label and marker ------------------------------------------------------------------------
 mm <- do.call(rbind, lapply(seq_len(nrow(labels_C)), function(i) {

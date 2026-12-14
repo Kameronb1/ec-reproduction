@@ -1,5 +1,6 @@
-# Supplementary Figure S6C: promoter change after grafting (Augsornworawat 2023, day 33 -> graft pool), per graft pool and
-# gene group, against the middle 95% of 10,000 random gene sets matched on in vitro accessibility.
+# Supplementary Figure S6C: promoter openness of the gene groups as a percent of the typical gene promoter of the same cell
+# type (median gene and middle half of the group genes) in Hickey 2023 primary intestinal EC and the other
+# enteroendocrine cells, small intestine and colon.
 
 source(file.path(dirname(PLOT_SCRIPT), "page.R"))
 draw_panel <- function() draw_C()

@@ -84,7 +84,7 @@ Where a detail is unknown, this page says so ("Unknown").
     cells; Figure S8A);
   - `figure_s8/graft_culture_cells_soupx_panel.tsv.gz` and its per-sample summary
     `figure_s8/graft_culture_samples.tsv.gz` (31 serotonin-related and hormone genes in the graft and
-    extended-culture samples of Figures 4B and S6D, corrected as the Figure 4 graft captures; Figure S8B).
+    extended-culture samples of Figures 4B and S6A, corrected as the Figure 4 graft captures; Figure S8B).
 - **Adult islet captures** (Fasolino 2022, Bandesh 2026): the clusters were the labeled endocrine cells only. One
   Fasolino 2022 capture (GSM4453624, 208 cells) is absent from `figure1/adult_islet_soupx_serotonin_genes.tsv.gz`
   because SoupX could not estimate its contamination.
@@ -105,7 +105,7 @@ Where a detail is unknown, this page says so ("Unknown").
   - `shared/ec_identity_pseudobulk/*_sums.tsv.gz`, `*_detected.tsv.gz` and `*_groups.tsv`, and the fold changes and signatures computed from them (`shared/ec_identity/*`);
   - `shared/sc_sic_sample_pseudobulk/*` and `shared/gse199636_sic_pseudobulk/*`;
   - `figure4/pseudobulk/*` and `figure4/sc_alpha_profiles/*`.
-- **Cell-level intestinal reference:** `shared/gut_reference_analysis.rds` holds the raw counts of the labeled intestinal cells on the same 21,520 genes, with their study, donor and label. Figures 4B, S6A and S6D and the ambient-RNA and cell-removal check reported in the Methods read it.
+- **Cell-level intestinal reference:** `shared/gut_reference_analysis.rds` holds the raw counts of the labeled intestinal cells on the same 21,520 genes, with their study, donor and label. Figures 4B, S6A and S6B and the ambient-RNA and cell-removal check reported in the Methods read it.
 - **Brain reference (Figure 2B):** made the same way from the CELLxGENE h5ad file of Siletti 2023 (clusters 397, serotonin neurons, and 395, dopamine neurons; single nuclei), summed per donor. The output is `figure2/brain_neurons/siletti2023_neurons_*`. Figure 2B uses the serotonin neurons.
 - **Adult brain populations (Figure 3A):** from the two CELLxGENE h5ad files of Siletti 2023: dataset
   c4a41c58-06df-47a6-96cf-24c930d7de47 (Supercluster Splatter; clusters 397 serotonin neurons, 395 dopamine neurons and
@@ -136,7 +136,7 @@ Where a detail is unknown, this page says so ("Unknown").
   - Network step: GRNBoost2.
   - Motif step: the hg38 v10_clust cisTarget ranking databases (10 kb up and down of the TSS; 500 bp up and 100 bp down), the `motifs-v10nr_clust` annotation and the `allTFs_hg38` factor list.
   - Runs: five per network (seeds 907051 to 907055). Each run uses 80% of cells, at most 250 per sample and population.
-  - Consensus: a regulon is kept if it appears in at least 3 of the 5 runs and has at least 10 targets. Activating and repressing regulons are kept separate.
+  - Consensus: a regulon is kept if it appears in at least 3 of the 5 runs and has at least 10 targets. Regulons with positively correlated targets, marked (+), and regulons with negatively correlated targets, marked (-), are kept separate.
   - The GSE148073 network was trained without donor HPAP034.
   - The GSE199636 network used these settings. It was trained on SC-SIC (the EC and EB nuclei of the study) and SC-beta nuclei of SC-islet 1 and 2, on the labels of Figure 1 of that study (12,312 nuclei). Each run drew 250 nuclei per sample and population (1,000 nuclei) and kept genes detected in at least 10 of them (1%), leaving out mitochondrial (MT-) and ribosomal protein (RPS, RPL) genes (17,364 to 17,485 genes per run). Commands: `pyscenic grn --method grnboost2 --seed <run seed>`, then `pyscenic ctx --all_modules` with both ranking databases and the motif annotation. 44 regulons passed the consensus rule.
 - **Scoring:** AUCell (`auc_threshold` 0.05, unnormalized, seed 906056) on each target dataset: the six SC-islet studies, the intestinal studies Elmentaite 2020 + 2021, Hickey 2023 and Egozi 2021, the two adult islet studies, and the McCauley 2023 HIO grafts.
@@ -152,7 +152,7 @@ The label-free four-marker EC classifier is fitted inside the workflow (Figure S
 - **Fitting matrix** (`shared/fitting_matrix/*`): log1p counts per million (raw count divided by the Gene Expression library total of the cell, times 10^6) of 1,954 enteroendocrine cells by 38,606 features. 1,199 are primary-tissue cells of the fitting studies (Yu 2021a, Elmentaite 2020, Wang 2020 and Burclaff 2022) and 755 are hPSC-derived HIO cells (E-MTAB-10268 and GSE214852). The cells come from the recounts in (a) and the labels in (c). The workflow leaves out the 35 cells of the excluded donors (c), which leaves 1,164 fitting cells.
 - **Test studies** (`figure_s1/test_studies/*.h5ad`): the enteroendocrine cells of Elmentaite 2021 (897 cells), Hickey 2023 (3,533 nuclei) and Egozi 2021 (784 cells), with raw counts and their published labels grouped as EC, other terminal enteroendocrine, unresolved and progenitor. The HIO grafts of McCauley 2023 come from `shared/gse214852_hio/*`.
 - **SC-islet cells:** `shared/sc_endocrine_counts/metadata.tsv`, `figure_s1/sc_islets/sc_panel_gene_counts.tsv.gz` (a gene subset of the SC endocrine count matrix), `figure_s1/sc_islets/sc_graphs.rds` (the per-study neighbor graphs, built with a lower-memory version of the graph builder of the classifier that gives the same graphs) and `figure3/f3_03_scores_mature_endocrine.tsv.gz` (read for the cell order and published labels only).
-- **Graft marker counts (Figure S6D):** `figure4/graft_marker_counts/` holds, for every SC-SIC and SC-beta cell (published labels) in the samples of the Figure S6D rows, the counts of the four markers TPH1, SLC18A1, FEV and LMX1A and the library size of the cell.
+- **Graft marker counts (Figure S6A):** `figure4/graft_marker_counts/` holds, for every SC-SIC and SC-beta cell (published labels) in the samples of the Figure S6A rows, the counts of the four markers TPH1, SLC18A1, FEV and LMX1A and the library size of the cell.
   - `soupx.tsv.gz`: the eight graft rows, SoupX-corrected (d), with the column sum of the corrected matrix as library size (GSE151117, GSE167880, GSE139535, GSE185036 and GSE199636; 48,706 cells).
   - `uncorrected.tsv.gz`: the three extended-culture rows (GSE167880 stage 7 weeks 0 and 6, and the GSE199636 long-culture samples), raw counts with the total UMI count as library size (26,024 cells).
   - The workflow scores these cells with the fitted constants.
@@ -174,7 +174,7 @@ The label-free four-marker EC classifier is fitted inside the workflow (Figure S
 - **GSE199636 (Augsornworawat 2023):**
   - Peaks: the per-sample cellranger-arc peak files of the study for 10 samples, merged into 381,599 common hg38 peaks. Overlapping or book-ended peaks were merged, keeping chr1-22, X and Y. No new peak calling.
   - Counts: the fragment files of the study (as submitted to GEO) were counted over those peaks for each nucleus, then summed per sample and published label. The genome sequence was 10x `refdata-gex-GRCh38-2024-A`.
-  - Output: `figure5/chromatin/gse199636/*` (Figures 4C, 4D and S6C).
+  - Output: `figure5/chromatin/gse199636/*` (Figures 4C, 4D and S6D).
   - **Unknown:** the cellranger-arc version the authors used.
 - **GSE202498 (Zhu 2023):**
   - Peaks: the binary peak matrix of the study, 65,255 nuclei by 462,765 hg19 peaks (500 bp), with nuclei named by the cluster names of the study.
@@ -183,7 +183,7 @@ The label-free four-marker EC classifier is fitted inside the workflow (Figure S
 - **Hickey 2023:**
   - Data: the snATAC fragments of the study and its "Common Epithelial Peak Set" (509,414 hg38 peaks), from Dryad `doi:10.5061/dryad.0zpc8672f`.
   - Cells: 1,961 paired enteroendocrine nuclei, counted over those peaks and summed per sample and published label.
-  - Output: `figure5/chromatin/hickey/*` (Figure S6B).
+  - Output: `figure5/chromatin/hickey/*` (Figure S6C).
 - **Gene coordinates:** `figure5/coordinates/genes.gtf.gz` is `genes/genes.gtf.gz` of the 10x reference package, unchanged.
 - **Motif-family screen:**
   - Motifs: JASPAR 2024 CORE vertebrates non-redundant (879 motifs), matched in the peaks of the three datasets above with motifmatchr 1.32.0 and TFBSTools 1.48.0 under R 4.5.2. Zhu 2023 was run with the same scripts; its software versions were not recorded.

@@ -6,7 +6,7 @@
 # Timing and replicate labels come from the publications (table TIMING below). Samples with fewer than 50 mature
 # endocrine cells are flagged "low count". The Figure 4A table additionally flags the Augsornworawat 2023 month 6 and
 # month 12 in vitro samples ("outlier, not interpreted"); the Figure S5 table does not. For Figure 4A the Augsornworawat
-# 2023 stage 6 week 2 sample is counted on the graft-object labels, as are SC-islet 1 and 2 and Figures 4B and S6D; for
+# 2023 stage 6 week 2 sample is counted on the graft-object labels, as are SC-islet 1 and 2 and Figures 4B and S6A; for
 # Figure S5 it is counted on the long-culture labels.
 #
 # Inputs: per-sample profile tables of the Balboa 2022, Augsornworawat 2020 (HUES8, WS4corr) and Du 2022 trees;
@@ -52,11 +52,11 @@ AM <- c(SC_SIC = "SC-SIC", SC_ALPHA = "SC-alpha", SC_BETA = "SC-beta", SC_DELTA 
 # Augsornworawat 2023: SC-islet 1 and 2 carry the graft-object labels (author_label__graft_txp); the culture series and
 # the grafts come from the recount profiles, with proliferating alpha nuclei from the long-culture labels as "cycling".
 # week2_graft = TRUE (Figure 4A): the stage 6 week 2 sample also takes every label from the
-# graft-object layer, as in Figures 4B and S6D; its long-culture proliferating-alpha row is left out (the graft object
+# graft-object layer, as in Figures 4B and S6A; its long-culture proliferating-alpha row is left out (the graft object
 # has no such label). Its rows keep the category order of the long-culture rows (SC-SIC, SC-beta, SC-alpha, SC-delta).
 # week2_graft = FALSE (Figure S5): week 2 on the long-culture labels.
 # pool_m3 = TRUE (Figure 4A): the three Balboa 2022 3-month grafts are counted as one pooled sample, as in Figures
-# 4B and S6D (1 to 33 SC-SIC cells each, too few to read singly); Figure S5 lists them one by one.
+# 4B and S6A (1 to 33 SC-SIC cells each, too few to read singly); Figure S5 lists them one by one.
 M3 <- c("SRR13805903", "SRR13805904", "SRR13805905")
 counts <- function(week2_graft, pool_m3) {
   W2 <- "s6_week2"

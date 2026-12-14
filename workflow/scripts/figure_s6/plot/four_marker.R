@@ -1,4 +1,4 @@
-# Supplementary Figure S6D, sourced by page.R: the four-marker score in grafts and extended culture. Per row, the share of
+# Supplementary Figure S6A, sourced by page.R: the four-marker score in grafts and extended culture. Per row, the share of
 # SC-SICs and SC-beta cells with a four-marker score at or above the cutoff, start (open circle) to graft or extended
 # culture (arrowhead), each sample weighted equally (four_marker_row_shares.tsv of the Figure 4 unit); beside it the four
 # EC markers' expression change (log2, C_bars.tsv). The label table names the study, "Line: start → end" and the samples

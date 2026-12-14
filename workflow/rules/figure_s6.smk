@@ -1,6 +1,6 @@
-# Supplementary Figure S6: cholesterol synthesis genes in grafts and extended culture (A). Panels B, C and D draw tables
-# of the Figure 4 unit (chromatin, B and C; four-marker score, D); this rule reads the row table of that unit (samples at each
-# row end), which panels A and D also print.
+# Supplementary Figure S6: cholesterol synthesis genes in grafts and extended culture (B). Panels A, C and D draw tables
+# of the Figure 4 unit (four-marker score, A; chromatin, C and D); this rule reads the row table of that unit (samples at each
+# row end), which panels A and B also print.
 # The rule holds the intestinal reference matrix in memory (resources heavy_r=1).
 
 FIGS6_OK = str(RESULTS / "figure_s6_inputs_verified.txt")
@@ -17,7 +17,7 @@ def s6_tree_files():
 
 
 rule figure_s6_cholesterol_culture:
-    """Figure S6A: change of the 26 measured Reactome cholesterol biosynthesis genes per row and cell type, and their
+    """Figure S6B: change of the 26 measured Reactome cholesterol biosynthesis genes per row and cell type, and their
     median."""
     input:
         ok=FIGS6_OK,
